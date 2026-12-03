@@ -17,7 +17,7 @@ export function createScene(canvas: HTMLCanvasElement): Scene {
 
 
   const boxMat = new StandardMaterial('boxMat', scene)
-  boxMat.diffuseColor = new Color3(0.8, 0.4, 0.2)
+  boxMat.diffuseColor = new Color3(1, 0, 0)
 
   const positions = [
     new Vector3(3, 0.5, 3),
