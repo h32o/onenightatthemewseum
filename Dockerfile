@@ -3,12 +3,13 @@ FROM node:20-alpine
 
 WORKDIR /app
 
+# Le projet Vite se trouve dans le sous-dossier OneNightAtTheMewseum/
 # Installer les dépendances en premier pour profiter du cache Docker
-COPY package*.json ./
+COPY OneNightAtTheMewseum/package*.json ./
 RUN npm ci
 
 # Copier le reste du projet puis builder le site Vite
-COPY . .
+COPY OneNightAtTheMewseum/ ./
 RUN npm run build
 
 # Servir le build (dist/) sur toutes les interfaces
