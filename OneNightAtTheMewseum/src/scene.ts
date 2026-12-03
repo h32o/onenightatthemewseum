@@ -14,6 +14,7 @@ export function createScene(canvas: HTMLCanvasElement): Scene {
   const groundMat = new StandardMaterial('groundMat', scene)
   groundMat.diffuseColor = new Color3(0.3, 0.3, 0.35)
   ground.material = groundMat
+  ground.checkCollisions = true
 
 
   const boxMat = new StandardMaterial('boxMat', scene)
@@ -30,6 +31,7 @@ export function createScene(canvas: HTMLCanvasElement): Scene {
     const box = MeshBuilder.CreateBox(`box${i}`, { size: 1 }, scene)
     box.position = pos
     box.material = boxMat
+    box.checkCollisions = true
   })
 
 
