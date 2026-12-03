@@ -35,8 +35,6 @@ export function createSceneEntree(canvas: HTMLCanvasElement): Scene {
       const rootNode = result.meshes[0];
       rootNode.position = new Vector3(-5, -3, -5);
 
-      // moveWithCollisions only blocks on meshes flagged individually,
-      // so every part of the room must opt in.
       for (const mesh of result.meshes) {
         mesh.checkCollisions = true;
       }
