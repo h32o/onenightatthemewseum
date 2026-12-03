@@ -7,45 +7,54 @@ import {
   StandardMaterial,
   Color3,
   ImportMeshAsync,
-} from '@babylonjs/core'
-// Enregistrement des loaders (nécessaire pour GLB/glTF)
-import { registerBuiltInLoaders } from '@babylonjs/loaders/dynamic'
-import { createPlayer } from '../player'
+} from "@babylonjs/core";
+import { registerBuiltInLoaders } from "@babylonjs/loaders/dynamic";
+import { createPlayer } from "../player";
 
-// On enregistre les loaders une seule fois au chargement du module
-registerBuiltInLoaders()
+registerBuiltInLoaders();
+
+const entreeUrl = new URL("../assets/scenes3d/Entree.glb", import.meta.url).href;
 
 export function createSceneEntree(canvas: HTMLCanvasElement): Scene {
-  const engine = new Engine(canvas, true)
-  const sceneEntree = new Scene(engine)
+  const engine = new Engine(canvas, true);
+  const sceneEntree = new Scene(engine);
 
-  const light = new HemisphericLight('hemiLight', new Vector3(0, 0.7, 0), sceneEntree)
-  light.intensity = 0.7
+  const light = new HemisphericLight(
+    "hemiLight",
+    new Vector3(0, 0.7, 0),
+    sceneEntree,
+  );
+  light.intensity = 0.7;
 
-//   const box = MeshBuilder.CreateBox('box', { size: 1 }, sceneEntree)
-//    box.position = new Vector3(0, 0.5, 0)
+  //   const box = MeshBuilder.CreateBox('box', { size: 1 }, sceneEntree)
+  //    box.position = new Vector3(0, 0.5, 0)
 
-
-
-  // --- IMPORT DU MODÈLE GLB ---
-  ImportMeshAsync('src\\assets\\scenes3d\\Entree.glb   ', sceneEntree)
+  // import glb
+  ImportMeshAsync(entreeUrl, sceneEntree)
     .then((result) => {
-      const rootNode = result.meshes[0] 
-      rootNode.position = new Vector3(0, 0, 0) 
-  
+      const rootNode = result.meshes[0];
+      rootNode.position = new Vector3(-5, -3, -5);
 
-      console.log('GLB chargé avec succès :', result.meshes.map(m => m.name))
+      // moveWithCollisions only blocks on meshes flagged individually,
+      // so every part of the room must opt in.
+      for (const mesh of result.meshes) {
+        mesh.checkCollisions = true;
+      }
+
+      console.log(
+        "GLB chargé avec succès :",
+        result.meshes.map((m) => m.name),
+      );
     })
     .catch((error) => {
-      console.error('Erreur lors du chargement du GLB :', error)
-    })
+      console.error("Erreur lors du chargement du GLB :", error);
+    });
 
-  // --- Joueur ---
-  createPlayer(sceneEntree, canvas)
+  createPlayer(sceneEntree, canvas);
 
-  window.addEventListener('resize', () => engine.resize())
+  window.addEventListener("resize", () => engine.resize());
 
-  engine.runRenderLoop(() => sceneEntree.render())
+  engine.runRenderLoop(() => sceneEntree.render());
 
-  return sceneEntree
+  return sceneEntree;
 }
