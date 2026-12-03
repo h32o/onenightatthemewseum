@@ -11,5 +11,8 @@
   "devDependencies": {
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.38.1"
   }
 }
