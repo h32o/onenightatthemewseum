@@ -1,8 +1,9 @@
 import { Scene, UniversalCamera, Vector3 } from "@babylonjs/core";
 import { createKeyboardState } from "./helpers/keyboard";
 import { readGamepadAxes, watchGamepadConnection } from "./helpers/gamepad";
-import { applyMovement } from "./helpers/movement";
-import { createPlayerBody } from "./helpers/body";
+import { computeMovement } from "./helpers/movement";
+import { createPlayerBody, BODY_HEIGHT } from "./helpers/body";
+import { createPlayerPhysics } from "./helpers/physics";
 
 export function createPlayer(scene: Scene, canvas: HTMLCanvasElement) {
   const camera = new UniversalCamera(
@@ -17,14 +18,21 @@ export function createPlayer(scene: Scene, canvas: HTMLCanvasElement) {
   const keys = createKeyboardState();
   const gamepad = watchGamepadConnection();
 
-  scene.onBeforeRenderObservable.add(() => {
-    applyMovement(camera, {
-      keys,
-      axes: readGamepadAxes(gamepad),
-    });
-  });
+  scene.collisionsEnabled = true;
 
-  createPlayerBody(scene, camera);
+  const eyeHeight = BODY_HEIGHT / 2;
+  const body = createPlayerBody(scene, new Vector3(0, eyeHeight, -8));
+  const physics = createPlayerPhysics(body);
+
+  scene.onBeforeRenderObservable.add(() => {
+    physics.update(
+      computeMovement(camera, { keys, axes: readGamepadAxes(gamepad) }),
+    );
+
+    // View stays at eye level on top of the physics body.
+    camera.position.copyFrom(body.position);
+    camera.position.y += eyeHeight;
+  });
 
   return camera;
 }
