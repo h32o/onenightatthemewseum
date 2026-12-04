@@ -208,16 +208,6 @@ export function setupTrainRide(scene: Scene, player: Player): void {
     window.history.replaceState(null, '', clean.pathname + clean.search + clean.hash)
   }
 
-  /** Descendre en cours de route : on reste dans le pays de départ. */
-  const leaveTrain = (): void => {
-    active = false
-    if (trainRoot) trainRoot.position.y = WAGON_BASE_Y
-    flashBlack(800)
-    player.teleport(SPAWN.clone(), 0)
-    flashHud(`<div style="color:#ffd98a">${traduire('Vous êtes descendu du train — retour au musée ✓')}</div>`, 3000)
-    reArmAt = performance.now() + 5000
-  }
-
   /** Le train est arrivé de l'autre côté : on change de pays, donc de langue. */
   const crossTheChannel = (): void => {
     if (crossing) return
@@ -281,14 +271,20 @@ export function setupTrainRide(scene: Scene, player: Player): void {
       askingToLeave = true
       void askConfirm({
         title: traduire('Voulez-vous quitter le train ?'),
-        message: traduire('Le trajet s’arrêtera ici et vous reviendrez au musée.'),
+        message: tr(
+          `Vous descendrez à ${DESTINATION}, dans le musée anglais.`,
+          `You will get off at ${DESTINATION}, in the French museum.`,
+        ),
         yes: traduire('Oui, descendre'),
         no: traduire('Non, rester'),
       }).then((leave) => {
         askingToLeave = false
         if (!active) return
         if (leave) {
-          leaveTrain()
+          // Descendre du train, c'est arriver de l'autre côté du tunnel.
+          if (trainRoot) trainRoot.position.y = WAGON_BASE_Y
+          active = false
+          crossTheChannel()
         } else {
           // On reste : retour dans l'allée, hors de la zone de la porte.
           player.teleport(SEAT_POSITION.clone(), 0)
