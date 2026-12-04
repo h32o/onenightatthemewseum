@@ -28,7 +28,7 @@ export class GameScene extends Container {
     this.timerText.position.set(GAME_WIDTH / 2, 185);
     this.addChild(this.timerText);
 
-    this.form.style.cssText =this.form.style.cssText =
+    this.form.style.cssText =
   ` position:${petitBacHost.position}; top:${petitBacHost.formTop}; left:50%; transform:translateX(-50%); width:90%; max-width:400px; pointer-events:auto;`;
     for (const category of CATEGORIES) {
       const input = document.createElement("input");
