@@ -23,6 +23,21 @@ export function watchGamepadConnection(target: Window = window): {
   return connection;
 }
 
+export function readGamepadLook(connection: { index: number | null }): {
+  x: number;
+  y: number;
+} {
+  if (connection.index === null) return { x: 0, y: 0 };
+
+  const gp = navigator.getGamepads()[connection.index];
+  if (!gp) return { x: 0, y: 0 };
+
+  return {
+    x: applyDeadzone(gp.axes[2] ?? 0, DEADZONE),
+    y: applyDeadzone(gp.axes[3] ?? 0, DEADZONE),
+  };
+}
+
 export function readGamepadAxes(connection: { index: number | null }): {
   x: number; // strafe
   y: number; // forward/back

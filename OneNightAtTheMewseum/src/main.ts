@@ -8,3 +8,13 @@ app.innerHTML = '<canvas id="renderCanvas" style="width:100%;height:100%;touch-a
 const canvas = document.querySelector<HTMLCanvasElement>('#renderCanvas')!
 createMusic()
 createMuseumScene(canvas)
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  if (window.isSecureContext) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {})
+    })
+  } else {
+    console.warn('Cache hors-ligne indisponible hors HTTPS ou localhost.')
+  }
+}
