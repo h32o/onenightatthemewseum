@@ -1,9 +1,17 @@
-import { MeshBuilder, Scene, Vector3 } from '@babylonjs/core'
+import {
+  Color3,
+  MeshBuilder,
+  Quaternion,
+  Scene,
+  TransformNode,
+  Vector3,
+} from '@babylonjs/core'
 import { FLOOR_TOP_Y, flatMat } from './common'
 
 /**
  * Décor de Progrès Médecine : zone technique hachurée côté ouest avec
- * 4 cylindres médicaux (vitrine/pods) alignés du sud au nord, comme sur plan.png.
+ * 4 cylindres médicaux (vitrines/pods) alignés du sud au nord, comme sur
+ * plan.png, et un virus holographique lumineux en suspension au centre.
  */
 export function createMedecineDecor(scene: Scene): void {
   // Estrade de la bande ouest (zone hachurée du plan)
@@ -61,5 +69,64 @@ export function createMedecineDecor(scene: Scene): void {
     pill.position = new Vector3(2.8, FLOOR_TOP_Y + 1.82, z)
     pill.rotation.z = Math.PI / 6
     pill.material = i % 2 === 0 ? coreWhite : coreRed
+  })
+
+  // ── Virus holographique en suspension au centre de la salle ──
+  const virusRoot = new TransformNode('medecine_virus', scene)
+  virusRoot.position = new Vector3(10, 2.7, 71.5)
+
+  const capsidMat = flatMat(scene, 'virus_capsid_mat', '#9c59d1', { emissive: 0.5, alpha: 0.55 })
+  const envelopeMat = flatMat(scene, 'virus_envelope_mat', '#5ff0cf', { emissive: 0.25, alpha: 0.12 })
+  const coreMat = flatMat(scene, 'virus_core_mat', '#ff3d7f', { emissive: 1.2 })
+  const spikeMat = flatMat(scene, 'virus_spike_mat', '#ffd98a', { emissive: 0.8 })
+
+  // Capside icosaédrique + enveloppe translucide + cœur ARN lumineux
+  const capsid = MeshBuilder.CreateIcoSphere('virus_capsid', { radius: 0.8, subdivisions: 1 }, scene)
+  capsid.material = capsidMat
+  capsid.parent = virusRoot
+
+  const envelope = MeshBuilder.CreateSphere('virus_envelope', { diameter: 1.9, segments: 24 }, scene)
+  envelope.material = envelopeMat
+  envelope.parent = virusRoot
+
+  const core = MeshBuilder.CreateSphere('virus_core', { diameter: 0.55, segments: 16 }, scene)
+  core.material = coreMat
+  core.parent = virusRoot
+
+  // 16 spicules (tige + bout arrondi) répartis en sphère de Fibonacci
+  const up = new Vector3(0, 1, 0)
+  for (let k = 0; k < 16; k++) {
+    const y = 1 - (k / 15) * 2
+    const r = Math.sqrt(Math.max(0, 1 - y * y))
+    const theta = k * Math.PI * (3 - Math.sqrt(5))
+    const dir = new Vector3(Math.cos(theta) * r, y, Math.sin(theta) * r)
+
+    const stem = MeshBuilder.CreateCylinder(`virus_stem_${k}`, {
+      diameterTop: 0.05,
+      diameterBottom: 0.09,
+      height: 0.45,
+      tessellation: 10,
+    }, scene)
+    stem.position = dir.scale(1.0)
+    const quat = new Quaternion()
+    Quaternion.FromUnitVectorsToRef(up, dir, quat)
+    stem.rotationQuaternion = quat
+    stem.material = spikeMat
+    stem.parent = virusRoot
+
+    const tip = MeshBuilder.CreateSphere(`virus_tip_${k}`, { diameter: 0.22, segments: 12 }, scene)
+    tip.position = dir.scale(1.45)
+    tip.material = spikeMat
+    tip.parent = virusRoot
+  }
+
+  // rotation lente + pulsation de la capsid + légère lévitation
+  let t = 0
+  scene.onBeforeRenderObservable.add(() => {
+    const dt = scene.getEngine().getDeltaTime() / 1000
+    t += dt
+    virusRoot.rotation.y += dt * 0.5
+    virusRoot.position.y = 2.7 + Math.sin(t * 1.1) * 0.12
+    capsidMat.emissiveColor = Color3.FromHexString('#9c59d1').scale(0.4 + 0.3 * (0.5 + 0.5 * Math.sin(t * 2.4)))
   })
 }

@@ -15,5 +15,7 @@ export function flatMat(
   mat.diffuseColor = color
   mat.emissiveColor = color.scale(opts.emissive ?? 0)
   if (opts.alpha !== undefined) mat.alpha = opts.alpha
+  // nécessaire pour que les matériaux reçoivent l'éclairage multi-salles (hémisphérique + 7 points)
+  mat.maxSimultaneousLights = 8
   return mat
 }

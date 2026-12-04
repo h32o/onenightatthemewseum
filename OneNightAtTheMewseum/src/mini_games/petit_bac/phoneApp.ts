@@ -76,6 +76,7 @@ class PetitBacScreen implements PhoneScreen {
       },
       onMatched: (role, link) => {
         search.dispose();
+        this.search = undefined;
         this.clearMenu();
         this.clearStage();
         this.link = link;
