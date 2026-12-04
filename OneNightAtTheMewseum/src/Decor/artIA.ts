@@ -10,6 +10,7 @@ import {
   Vector3,
 } from '@babylonjs/core'
 import { FLOOR_TOP_Y, flatMat } from './common'
+import { seatProp } from './placement'
 
 /**
  * Décor d'Art IA : le robot humanoïde (src/assets/Decor/robot_humanoide_2046.glb)
@@ -51,6 +52,14 @@ export function createArtIADecor(scene: Scene): void {
   )
     .then((result) => {
       result.meshes[0].parent = robotRoot
+      // Le pivot du GLB n'est pas aux pieds : sans recalage le robot flotte
+      // 1,7 m au-dessus du socle et sa tete traverse le plafond.
+      seatProp(scene, robotRoot, {
+        x: CX,
+        z: CZ,
+        baseY: FLOOR_TOP_Y + 0.5,
+        maxTop: 4.55,
+      })
       for (const mesh of result.meshes) {
         mesh.checkCollisions = true
       }
