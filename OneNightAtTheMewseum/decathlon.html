@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fiche produit caméléon : la mise en page, le discours et les fonctionnalités se déduisent des données du produit."
+    />
+    <title>Smart description — fiche produit caméléon</title>
+  </head>
+  <body>
+    <a class="skip" href="#fiche">Aller au contenu</a>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <p class="wordmark">Smart<span>description</span></p>
+
+        <nav class="switcher" data-role="switcher" role="group" aria-label="Choisir un produit"></nav>
+
+        <p class="wordmark" style="margin-left: auto; font-weight: 600">
+          <span data-role="archetype">—</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar__inner">
+        <div class="control" role="group" aria-label="Niveau de lecture">
+          <span class="control__label" id="label-niveau">Je suis</span>
+          <span data-role="levels" aria-labelledby="label-niveau"></span>
+        </div>
+
+        <div class="control" role="group" aria-label="Mode de lecture">
+          <span class="control__label">Lecture</span>
+          <button type="button" data-reading="complet" aria-pressed="true">Complète</button>
+          <button type="button" data-reading="epure" aria-pressed="false">Épurée</button>
+        </div>
+
+        <div class="control" role="group" aria-label="Confort de lecture">
+          <span class="control__label">Texte</span>
+          <button type="button" data-text-size="normal" aria-pressed="true">A</button>
+          <button type="button" data-text-size="grand" aria-pressed="false">A+</button>
+          <button type="button" data-text-size="tres-grand" aria-pressed="false">A++</button>
+          <button type="button" data-action="spacing" aria-pressed="false">Espacement</button>
+        </div>
+
+        <div class="control">
+          <button type="button" data-action="audio" aria-pressed="false">▶ Écouter la fiche</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell">
+      <p class="status" data-role="status" role="status"></p>
+      <p class="muted" data-role="archetype-note"></p>
+
+      <main id="fiche" tabindex="-1"></main>
+
+      <footer class="footer">
+        <p>
+          Démonstration réalisée pour la Nuit de l’Info. Les données produit
+          proviennent des fiches Decathlon fournies avec le défi&nbsp;; les prix,
+          stocks et visuels sont ceux du jeu de données et ne sont pas
+          rafraîchis en direct. Le panier n’est pas connecté.
+        </p>
+      </footer>
+    </div>
+
+    <p class="sr-only" id="annonce" role="status" aria-live="polite"></p>
+
+    <script type="module" src="/src/decathlon/main.ts"></script>
+  </body>
+</html>

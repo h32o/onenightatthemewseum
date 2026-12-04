@@ -1,0 +1,306 @@
+{
+ "supermodelId": "volta-v1",
+ "webLabel": "Chaussure volante VOLTA V1",
+ "brandLabel": "KALENJI",
+ "natureLabel": "chaussure volante",
+ "museumExhibit": "Pièce exposée — salle Décathlon, concept 2046",
+ "catchline": "Quatre rotors sous la semelle, des hydrofoils qui se déplient au contact de l'eau : VOLTA V1 efface la différence entre courir, planer et traverser.",
+ "description": "<p>VOLTA V1 est un concept de chaussure à sustentation individuelle. La tige et la semelle sont loftées d'un seul tenant, sans couture, autour d'un pod technique logé sous la voûte plantaire. Quatre rotors carénés assurent la portance, deux hydrofoils rétractables prennent le relais sur l'eau.</p><p>Les liserés cyan signalent l'état de vol, les liserés magenta l'état de charge. L'anneau de cheville verrouille le pied et transmet les ordres de direction.</p>",
+ "designedFor": "le coureur urbain qui veut franchir obstacles, canaux et escaliers sans changer d'équipement",
+ "productBenefits": [
+  {
+   "productBenefitLabel": "portance",
+   "productBenefitValue": "4 rotors carénés sous la semelle, poussée répartie sur les points d'appui du pied."
+  },
+  {
+   "productBenefitLabel": "polyvalence",
+   "productBenefitValue": "Hydrofoils déployables : la chaussée, l'eau et l'air sans changer de paire."
+  },
+  {
+   "productBenefitLabel": "maintien",
+   "productBenefitValue": "Anneau de cheville rigide et sangle d'instep : le pied reste solidaire en vol."
+  },
+  {
+   "productBenefitLabel": "lisibilité",
+   "productBenefitValue": "Liserés lumineux cyan et magenta : état de vol et charge visibles sans écran."
+  }
+ ],
+ "functionalities": [
+  {
+   "functionalityTitle": "ARCHITECTURE MONOCOQUE",
+   "functionalityValue": "Tige et semelle sont générées à partir des mêmes profils mathématiques et fusionnées. Aucune couture, aucun point de décollement : la coque reprend seule les efforts de portance."
+  },
+  {
+   "functionalityTitle": "LES QUATRE ROTORS",
+   "functionalityValue": "Deux rotors avant, deux rotors arrière, logés dans la semelle et protégés par un anneau. Leur répartition reprend celle des appuis naturels du pied : la poussée suit le déroulé du pas."
+  },
+  {
+   "functionalityTitle": "HYDROFOILS RÉTRACTABLES",
+   "functionalityValue": "Deux pales profilées se déploient latéralement au contact de l'eau. En configuration AQUA, la chaussure déjauge à faible vitesse et la consommation chute."
+  },
+  {
+   "functionalityTitle": "POD TECHNIQUE",
+   "functionalityValue": "Le bloc batterie, la centrale inertielle et le calculateur sont réunis dans un pod chromé sous la voûte, démontable d'un quart de tour pour l'entretien."
+  },
+  {
+   "functionalityTitle": "ANNEAU DE CHEVILLE",
+   "functionalityValue": "Le jonc rigide ferme le collar et sert de capteur : l'inclinaison de la cheville commande la direction, les mains restent libres."
+  },
+  {
+   "functionalityTitle": "SIGNALÉTIQUE LUMINEUSE",
+   "functionalityValue": "Cyan pour l'état de vol, magenta pour la charge. Deux couleurs, aucune notification : l'information se lit du coin de l'œil."
+  }
+ ],
+ "structurationValues": [
+  {
+   "structurationTypeLabel": "niveau de pratique",
+   "structurationValueLabel": "confirmé",
+   "structurationValueStructurationTypeId": "1",
+   "structurationValueId": "1"
+  },
+  {
+   "structurationTypeLabel": "intensité",
+   "structurationValueLabel": "intensité élevée",
+   "structurationValueStructurationTypeId": "2",
+   "structurationValueId": "2"
+  },
+  {
+   "structurationTypeLabel": "nombre de rotors",
+   "structurationValueLabel": "4 rotors carénés",
+   "structurationValueStructurationTypeId": "3",
+   "structurationValueId": "3"
+  },
+  {
+   "structurationTypeLabel": "hydrofoils",
+   "structurationValueLabel": "2 pales rétractables",
+   "structurationValueStructurationTypeId": "4",
+   "structurationValueId": "4"
+  },
+  {
+   "structurationTypeLabel": "autonomie de vol",
+   "structurationValueLabel": "22 min",
+   "structurationValueStructurationTypeId": "5",
+   "structurationValueId": "5"
+  },
+  {
+   "structurationTypeLabel": "altitude de vol maximale",
+   "structurationValueLabel": "4 m",
+   "structurationValueStructurationTypeId": "6",
+   "structurationValueId": "6"
+  },
+  {
+   "structurationTypeLabel": "vitesse maximale",
+   "structurationValueLabel": "38 km/h",
+   "structurationValueStructurationTypeId": "7",
+   "structurationValueId": "7"
+  },
+  {
+   "structurationTypeLabel": "charge maximale",
+   "structurationValueLabel": "95 kg",
+   "structurationValueStructurationTypeId": "8",
+   "structurationValueId": "8"
+  },
+  {
+   "structurationTypeLabel": "masse la paire",
+   "structurationValueLabel": "3,1 kg",
+   "structurationValueStructurationTypeId": "9",
+   "structurationValueId": "9"
+  },
+  {
+   "structurationTypeLabel": "matière principale",
+   "structurationValueLabel": "composite bobiné",
+   "structurationValueStructurationTypeId": "10",
+   "structurationValueId": "10"
+  },
+  {
+   "structurationTypeLabel": "recharge complète",
+   "structurationValueLabel": "45 min",
+   "structurationValueStructurationTypeId": "11",
+   "structurationValueId": "11"
+  },
+  {
+   "structurationTypeLabel": "indice de protection",
+   "structurationValueLabel": "IPX6",
+   "structurationValueStructurationTypeId": "12",
+   "structurationValueId": "12"
+  },
+  {
+   "structurationTypeLabel": "pilotage",
+   "structurationValueLabel": "inclinaison de cheville",
+   "structurationValueStructurationTypeId": "13",
+   "structurationValueId": "13"
+  },
+  {
+   "structurationTypeLabel": "homologation",
+   "structurationValueLabel": "zone urbaine basse altitude",
+   "structurationValueStructurationTypeId": "14",
+   "structurationValueId": "14"
+  }
+ ],
+ "models": [
+  {
+   "modelId": "volta-cyan",
+   "webLabel": "Chaussure volante VOLTA V1 cyan",
+   "colors": [
+    {
+     "colorId": "1",
+     "colorLabel": "cyan arctique",
+     "colorHexa": "#2ef0ff"
+    }
+   ],
+   "composition": "Coque : 68% composite bobiné, 22% élastomère, 10% alliage léger",
+   "sparePartsUrl": "https://www.decathlon.fr/search?Ntt=pieces+detachees",
+   "url": "",
+   "medias": {
+    "images": {
+     "context": [],
+     "product": [
+      {
+       "url": "/decathlon/img/volta-1.jpg"
+      },
+      {
+       "url": "/decathlon/img/volta-2.jpg"
+      },
+      {
+       "url": "/decathlon/img/volta-3.jpg"
+      }
+     ]
+    }
+   },
+   "skus": [
+    {
+     "size": "38",
+     "sizeValueLabel": "38",
+     "price": 2490.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 2490.0
+    },
+    {
+     "size": "39",
+     "sizeValueLabel": "39",
+     "price": 2490.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 2490.0
+    },
+    {
+     "size": "40",
+     "sizeValueLabel": "40",
+     "price": 2490.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 2490.0
+    },
+    {
+     "size": "41",
+     "sizeValueLabel": "41",
+     "price": 2490.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 2490.0
+    },
+    {
+     "size": "42",
+     "sizeValueLabel": "42",
+     "price": 2490.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 2490.0
+    },
+    {
+     "size": "43",
+     "sizeValueLabel": "43",
+     "price": 2490.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 2490.0
+    },
+    {
+     "size": "44",
+     "sizeValueLabel": "44",
+     "price": 2490.0,
+     "availability": false,
+     "onlineAvailability": false,
+     "itemQuantity": 1,
+     "pricePerUnit": 2490.0
+    },
+    {
+     "size": "45",
+     "sizeValueLabel": "45",
+     "price": 2490.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 2490.0
+    },
+    {
+     "size": "46",
+     "sizeValueLabel": "46",
+     "price": 2490.0,
+     "availability": false,
+     "onlineAvailability": false,
+     "itemQuantity": 1,
+     "pricePerUnit": 2490.0
+    },
+    {
+     "size": "47",
+     "sizeValueLabel": "47",
+     "price": 2490.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 2490.0
+    }
+   ]
+  }
+ ],
+ "reviews": {},
+ "guarantee": "2\nRotors et pod garantis 5 ans, coque garantie à vie contre la délamination.",
+ "careInstructions": [
+  {
+   "name": "Rincer les rotors à l'eau claire après tout vol au-dessus d'eau salée."
+  },
+  {
+   "name": "Vérifier le verrouillage du pod avant chaque décollage."
+  },
+  {
+   "name": "Ne jamais recharger une coque encore humide."
+  }
+ ],
+ "careSymbols": [],
+ "maintenanceAdv": "Souffler les carénages après usage en milieu sableux. Contrôle des pales tous les 50 vols.",
+ "storageAdv": "Stocker à plat, batterie entre 40 et 60 %, à l'abri du gel. Au-delà de trois mois sans vol, effectuer un cycle de charge complet.",
+ "usageRestriction": "Vol interdit au-dessus de 4 m, au-dessus d'une foule et par vent établi supérieur à 45 km/h. Charge maximale 95 kg, équipement compris.",
+ "notice": "",
+ "url": "",
+ "sports": [
+  {
+   "sportLabel": "course urbaine"
+  },
+  {
+   "sportLabel": "vol individuel"
+  }
+ ],
+ "sportDisciplines": [
+  {
+   "name": "Mobilité aérienne"
+  },
+  {
+   "name": "Running"
+  }
+ ],
+ "climateImpactKgCO2e": {
+  "total": "41.8",
+  "use": "14.2",
+  "transport": "3.1",
+  "endOfLife": "2.4"
+ },
+ "labTests": "3 000 cycles de décollage-atterrissage sur banc, immersion saline 48 h, chute libre de 2 m rotors verrouillés."
+}

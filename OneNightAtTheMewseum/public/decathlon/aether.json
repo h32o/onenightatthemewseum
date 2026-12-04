@@ -1,0 +1,291 @@
+{
+ "supermodelId": "aether-r2",
+ "webLabel": "Vélo volant AETHER R2",
+ "brandLabel": "VAN RYSEL",
+ "natureLabel": "vélo volant",
+ "museumExhibit": "Pièce exposée — salle Décathlon, concept 2046",
+ "catchline": "Deux roues-rotors carénées qui basculent de la route au vol en six secondes. Le cadre reste un cadre de vélo : vous pédalez, il vous accompagne.",
+ "description": "<p>AETHER R2 conserve la géométrie d'un vélo de route et remplace les roues par deux rotors carénés de 1,20 m. Au sol, les carénages tournent à la verticale et se comportent comme des roues. En vol, ils basculent à plat et assurent la portance.</p><p>Le module batterie est logé dans le triangle avant. La transmission reste musculaire : le pédalage recharge et prolonge l'autonomie.</p>",
+ "designedFor": "le cycliste confirmé qui veut franchir le relief sans descendre de vélo",
+ "productBenefits": [
+  {
+   "productBenefitLabel": "double configuration",
+   "productBenefitValue": "Bascule route / vol en 6 secondes, sans outil ni démontage."
+  },
+  {
+   "productBenefitLabel": "portance",
+   "productBenefitValue": "Deux rotors carénés de 1,20 m, 7 pales chacun, carénage intégral anti-contact."
+  },
+  {
+   "productBenefitLabel": "autonomie",
+   "productBenefitValue": "38 minutes de vol, prolongées par la recharge au pédalage."
+  },
+  {
+   "productBenefitLabel": "stabilité",
+   "productBenefitValue": "Canards avant et empattement de 2,52 m : l'assiette reste plate en rafale."
+  },
+  {
+   "productBenefitLabel": "réparabilité",
+   "productBenefitValue": "Pales, carénages et module batterie remplaçables séparément."
+  }
+ ],
+ "functionalities": [
+  {
+   "functionalityTitle": "LA GAMME AETHER",
+   "functionalityValue": "AETHER est la première gamme Van Rysel à quitter le sol. R2 en est la version route : géométrie endurance, position haute, pensée pour des sorties longues où le vol sert à franchir, pas à voyager."
+  },
+  {
+   "functionalityTitle": "ROUES-ROTORS CARÉNÉES",
+   "functionalityValue": "Chaque roue est un rotor de 1,20 m à 7 pales dans un carénage fermé. Au sol le carénage porte le poids du vélo comme une jante ; en vol il canalise le flux et protège des contacts."
+  },
+  {
+   "functionalityTitle": "BASCULE ROUTE / VOL",
+   "functionalityValue": "Un verrou unique libère les deux pivots. Les rotors passent de la verticale à l'horizontale en six secondes, le cadre s'abaisse et les canards se déploient."
+  },
+  {
+   "functionalityTitle": "MODULE BATTERIE",
+   "functionalityValue": "Bloc amovible de 2,4 kWh logé dans le triangle avant. Il se change comme un bidon et se recharge sur une prise domestique en 3 h 10."
+  },
+  {
+   "functionalityTitle": "RECHARGE AU PÉDALAGE",
+   "functionalityValue": "Le pédalier n'entraîne aucune roue : il alimente la batterie. Trente minutes de pédalage soutenu rendent environ huit minutes de vol."
+  },
+  {
+   "functionalityTitle": "CANARDS AVANT",
+   "functionalityValue": "Deux plans fixes à l'avant du cadre stabilisent l'assiette en tangage et rendent les rafales latérales lisibles au guidon."
+  },
+  {
+   "functionalityTitle": "POSTE DE PILOTAGE",
+   "functionalityValue": "Cintre route classique. Les commandes de poussée remplacent les leviers de frein en configuration vol ; au sol, ils redeviennent des freins."
+  }
+ ],
+ "structurationValues": [
+  {
+   "structurationTypeLabel": "niveau de pratique",
+   "structurationValueLabel": "expert",
+   "structurationValueStructurationTypeId": "1",
+   "structurationValueId": "1"
+  },
+  {
+   "structurationTypeLabel": "suspension",
+   "structurationValueLabel": "rigide",
+   "structurationValueStructurationTypeId": "2",
+   "structurationValueId": "2"
+  },
+  {
+   "structurationTypeLabel": "nombre de rotors",
+   "structurationValueLabel": "2 rotors carénés",
+   "structurationValueStructurationTypeId": "3",
+   "structurationValueId": "3"
+  },
+  {
+   "structurationTypeLabel": "diamètre des rotors",
+   "structurationValueLabel": "1200 mm",
+   "structurationValueStructurationTypeId": "4",
+   "structurationValueId": "4"
+  },
+  {
+   "structurationTypeLabel": "nombre de pales",
+   "structurationValueLabel": "7 pales par rotor",
+   "structurationValueStructurationTypeId": "5",
+   "structurationValueId": "5"
+  },
+  {
+   "structurationTypeLabel": "capacité de la batterie (en kWh)",
+   "structurationValueLabel": "2,4 kWh",
+   "structurationValueStructurationTypeId": "6",
+   "structurationValueId": "6"
+  },
+  {
+   "structurationTypeLabel": "autonomie de vol",
+   "structurationValueLabel": "38 min",
+   "structurationValueStructurationTypeId": "7",
+   "structurationValueId": "7"
+  },
+  {
+   "structurationTypeLabel": "altitude de vol maximale",
+   "structurationValueLabel": "120 m",
+   "structurationValueStructurationTypeId": "8",
+   "structurationValueId": "8"
+  },
+  {
+   "structurationTypeLabel": "vitesse maximale en vol",
+   "structurationValueLabel": "95 km/h",
+   "structurationValueStructurationTypeId": "9",
+   "structurationValueId": "9"
+  },
+  {
+   "structurationTypeLabel": "vitesse maximale au sol",
+   "structurationValueLabel": "42 km/h",
+   "structurationValueStructurationTypeId": "10",
+   "structurationValueId": "10"
+  },
+  {
+   "structurationTypeLabel": "charge maximale",
+   "structurationValueLabel": "110 kg",
+   "structurationValueStructurationTypeId": "11",
+   "structurationValueId": "11"
+  },
+  {
+   "structurationTypeLabel": "poids (en kg)",
+   "structurationValueLabel": "28,4 kg",
+   "structurationValueStructurationTypeId": "12",
+   "structurationValueId": "12"
+  },
+  {
+   "structurationTypeLabel": "empattement",
+   "structurationValueLabel": "2520 mm",
+   "structurationValueStructurationTypeId": "13",
+   "structurationValueId": "13"
+  },
+  {
+   "structurationTypeLabel": "matière du cadre",
+   "structurationValueLabel": "cadre aluminium - fourche carbone",
+   "structurationValueStructurationTypeId": "14",
+   "structurationValueId": "14"
+  },
+  {
+   "structurationTypeLabel": "temps de bascule",
+   "structurationValueLabel": "6 s",
+   "structurationValueStructurationTypeId": "15",
+   "structurationValueId": "15"
+  },
+  {
+   "structurationTypeLabel": "recharge complète",
+   "structurationValueLabel": "3 h 10",
+   "structurationValueStructurationTypeId": "16",
+   "structurationValueId": "16"
+  },
+  {
+   "structurationTypeLabel": "type de freins",
+   "structurationValueLabel": "freins à disque hydrauliques",
+   "structurationValueStructurationTypeId": "17",
+   "structurationValueId": "17"
+  },
+  {
+   "structurationTypeLabel": "homologation",
+   "structurationValueLabel": "licence de vol léger requise",
+   "structurationValueStructurationTypeId": "18",
+   "structurationValueId": "18"
+  }
+ ],
+ "models": [
+  {
+   "modelId": "aether-blanc",
+   "webLabel": "Vélo volant AETHER R2 blanc turquoise",
+   "colors": [
+    {
+     "colorId": "1",
+     "colorLabel": "blanc turquoise",
+     "colorHexa": "#45f5c8"
+    }
+   ],
+   "composition": "Cadre aluminium 6061 - Fourche carbone - Carénages composite",
+   "sparePartsUrl": "https://www.decathlon.fr/search?Ntt=pieces+detachees+velo",
+   "url": "",
+   "medias": {
+    "images": {
+     "context": [],
+     "product": [
+      {
+       "url": "/decathlon/img/aether-1.jpg"
+      },
+      {
+       "url": "/decathlon/img/aether-2.jpg"
+      },
+      {
+       "url": "/decathlon/img/aether-3.jpg"
+      }
+     ]
+    }
+   },
+   "skus": [
+    {
+     "size": "XS",
+     "sizeValueLabel": "XS",
+     "price": 18900.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 18900.0
+    },
+    {
+     "size": "S",
+     "sizeValueLabel": "S",
+     "price": 18900.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 18900.0
+    },
+    {
+     "size": "M",
+     "sizeValueLabel": "M",
+     "price": 18900.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 18900.0
+    },
+    {
+     "size": "L",
+     "sizeValueLabel": "L",
+     "price": 18900.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 18900.0
+    },
+    {
+     "size": "XL",
+     "sizeValueLabel": "XL",
+     "price": 18900.0,
+     "availability": false,
+     "onlineAvailability": false,
+     "itemQuantity": 1,
+     "pricePerUnit": 18900.0
+    }
+   ]
+  }
+ ],
+ "reviews": {},
+ "guarantee": "2\nGarantie à vie pour le cadre, 5 ans pour la fourche carbone, 3 ans pour les rotors et le module batterie.",
+ "careInstructions": [
+  {
+   "name": "Contrôler visuellement les 14 pales avant chaque vol."
+  },
+  {
+   "name": "Nettoyer les carénages à l'eau claire, sans jet haute pression."
+  },
+  {
+   "name": "Faire réviser les pivots de bascule toutes les 100 heures de vol."
+  }
+ ],
+ "careSymbols": [],
+ "maintenanceAdv": "Après lavage, frotter au chiffon sec pour éliminer toute trace d'humidité dans les carénages. Lubrifier les pivots de bascule tous les six mois.",
+ "storageAdv": "Stocker en configuration route, dans un endroit sec et tempéré. En milieu salin, rincer systématiquement les carénages après chaque sortie.",
+ "usageRestriction": "Licence de vol léger obligatoire. Plafond 120 m, interdiction de survol des zones habitées denses. Ne pas dépasser le poids maximal pilote + équipement de 110 kg.",
+ "notice": "",
+ "url": "",
+ "sports": [
+  {
+   "sportLabel": "cyclotourisme"
+  },
+  {
+   "sportLabel": "vol léger"
+  },
+  {
+   "sportLabel": "gravel"
+  }
+ ],
+ "sportDisciplines": [
+  {
+   "name": "Mobilité aérienne"
+  },
+  {
+   "name": "Cyclotourisme"
+  }
+ ],
+ "climateImpactKgCO2e": {},
+ "labTests": "Essais en soufflerie jusqu'à 110 km/h, 500 cycles de bascule route-vol, test de panne moteur unique avec descente contrôlée."
+}
