@@ -5,7 +5,7 @@ import type { Answers } from "./types";
 import { petitBacHost } from "./host";
 
 export class GameScene extends Container {
-  private letter = pickLetter();
+  private letter: string;
   private remaining = ROUND_DURATION;
   private timerText: Text;
   private form = document.createElement("div");
@@ -14,9 +14,10 @@ export class GameScene extends Container {
   private done = false;
   private onFinish: (letter: string, answers: Answers) => void;
 
-   constructor(onFinish: (letter: string, answers: Answers) => void) {
+   constructor(onFinish: (letter: string, answers: Answers) => void, letter = pickLetter()) {
     super();
     this.onFinish = onFinish;
+    this.letter = letter;
 
     const letterText = new Text({ text: this.letter, style: { fontSize: 110, fill: 0xffffff } });
     letterText.anchor.set(0.5);
