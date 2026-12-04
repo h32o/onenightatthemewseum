@@ -10,7 +10,7 @@
 set -e
 cd "$(dirname "$0")"
 
-BRANCH="jrcandev"
+BRANCH="main"
 
 echo "=== Deploy script started at $(date) ==="
 
