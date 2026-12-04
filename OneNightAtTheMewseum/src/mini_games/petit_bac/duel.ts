@@ -5,7 +5,7 @@ import { pickLetter } from './logic'
 import { CATEGORIES, GAME_HEIGHT, GAME_WIDTH, POINTS_VALID } from './config'
 import { petitBacHost } from './host'
 import type { Answers } from './types'
-import type { Link } from '../../net/peer'
+import type { Link } from '../../net/link'
 
 export type DuelRole = 'host' | 'guest'
 

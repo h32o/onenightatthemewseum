@@ -3,24 +3,19 @@ import type { AppDef, NavKey, PhoneScreen } from '../../phone/phoneGui/types';
 import { createBlackjack } from './index';
 import type { BlackjackGame } from './index';
 import { createModeMenu } from '../modeMenu';
-import { DuelScene, type DuelRole } from './duel';
-import { createLobbyScreen, type LobbyRole } from '../../net/lobbyScreen';
-import type { Link } from '../../net/peer';
+import { DuelScene } from './duel';
+import { createSearchScreen } from '../../net/searchScreen';
+import type { Link } from '../../net/link';
 
 class BlackjackScreen implements PhoneScreen {
   view = new Container();
   private game?: BlackjackGame;
   private duel?: DuelScene;
   private link?: Link;
-  private lobby?: ReturnType<typeof createLobbyScreen>;
-  private overlay?: HTMLElement;
+  private search?: ReturnType<typeof createSearchScreen>;
 
   constructor() {
     this.showMenu();
-  }
-
-  onEnter(overlay: HTMLElement): void {
-    this.overlay = overlay;
   }
 
   private clear(): void {
@@ -31,13 +26,13 @@ class BlackjackScreen implements PhoneScreen {
 
   private showMenu(): void {
     this.link = undefined;
-    this.lobby?.dispose();
-    this.lobby = undefined;
+    this.search?.dispose();
+    this.search = undefined;
     this.clear();
+
     const menu = createModeMenu('Blackjack', {
       solo: () => this.startSolo(),
-      host: () => this.startDuel('host'),
-      join: () => this.startDuel('guest'),
+      multi: () => this.startMatch(),
     });
     this.view.addChild(menu.view);
   }
@@ -48,16 +43,16 @@ class BlackjackScreen implements PhoneScreen {
     this.view.addChild(this.game.view);
   }
 
-  private startDuel(role: DuelRole): void {
+  private startMatch(): void {
     const pending: unknown[] = [];
 
-    const lobby = createLobbyScreen(role === 'host' ? 'host' : 'join', {
+    const search = createSearchScreen('blackjack', {
       onMessage: (message) => {
         if (this.duel) this.duel.receive(message);
         else pending.push(message);
       },
-      onConnected: (link) => {
-        lobby.dispose();
+      onMatched: (role, link) => {
+        search.dispose();
         this.clear();
         this.link = link;
         this.duel = new DuelScene(role, link);
@@ -67,10 +62,9 @@ class BlackjackScreen implements PhoneScreen {
       onCancel: () => this.showMenu(),
     });
 
-    this.lobby = lobby;
+    this.search = search;
     this.clear();
-    this.view.addChild(lobby.view);
-    if (this.overlay) lobby.onEnter?.(this.overlay);
+    this.view.addChild(search.view);
   }
 
   update(dtMs: number): void {
@@ -79,12 +73,12 @@ class BlackjackScreen implements PhoneScreen {
   }
 
   onNav(key: NavKey): boolean {
-    if (this.lobby) return this.lobby.onNav?.(key) !== false;
+    if (this.search) return this.search.onNav?.(key) !== false;
     return this.game?.nav(key) ?? this.duel?.nav(key) ?? false;
   }
 
   onExit(): void {
-    this.lobby?.cancel();
+    this.search?.dispose();
     this.link?.close();
   }
 }

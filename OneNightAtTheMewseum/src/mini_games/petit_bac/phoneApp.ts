@@ -6,9 +6,9 @@ import { createPetitBac } from './index';
 import { GAME_WIDTH, GAME_HEIGHT } from './config';
 import { petitBacHost } from './host';
 import { createModeMenu } from '../modeMenu';
-import { PetitBacDuel, type DuelRole } from './duel';
-import { createLobbyScreen } from '../../net/lobbyScreen';
-import type { Link } from '../../net/peer';
+import { PetitBacDuel } from './duel';
+import { createSearchScreen } from '../../net/searchScreen';
+import type { Link } from '../../net/link';
 
 class PetitBacScreen implements PhoneScreen {
   view = new Container();
@@ -16,7 +16,7 @@ class PetitBacScreen implements PhoneScreen {
   private menu = new Container();
   private duel?: PetitBacDuel;
   private link?: Link;
-  private lobby?: ReturnType<typeof createLobbyScreen>;
+  private search?: ReturnType<typeof createSearchScreen>;
   private overlay?: HTMLElement;
 
   constructor() {
@@ -48,15 +48,14 @@ class PetitBacScreen implements PhoneScreen {
 
   private showMenu(): void {
     this.link = undefined;
-    this.lobby?.dispose();
-    this.lobby = undefined;
+    this.search?.dispose();
+    this.search = undefined;
     this.clearStage();
     this.clearMenu();
 
     const menu = createModeMenu('Petit Bac', {
       solo: () => this.startSolo(),
-      host: () => this.startDuel('host'),
-      join: () => this.startDuel('guest'),
+      multi: () => this.startMatch(),
     });
     this.menu.addChild(menu.view);
   }
@@ -67,16 +66,16 @@ class PetitBacScreen implements PhoneScreen {
     createPetitBac({ stage: this.stage } as unknown as Application, true);
   }
 
-  private startDuel(role: DuelRole): void {
+  private startMatch(): void {
     const pending: unknown[] = [];
 
-    const lobby = createLobbyScreen(role === 'host' ? 'host' : 'join', {
+    const search = createSearchScreen('petit-bac', {
       onMessage: (message) => {
         if (this.duel) this.duel.receive(message);
         else pending.push(message);
       },
-      onConnected: (link) => {
-        lobby.dispose();
+      onMatched: (role, link) => {
+        search.dispose();
         this.clearMenu();
         this.clearStage();
         this.link = link;
@@ -88,19 +87,18 @@ class PetitBacScreen implements PhoneScreen {
       onCancel: () => this.showMenu(),
     });
 
-    this.lobby = lobby;
+    this.search = search;
     this.clearMenu();
-    this.menu.addChild(lobby.view);
-    if (this.overlay) lobby.onEnter?.(this.overlay);
+    this.menu.addChild(search.view);
   }
 
   onNav(key: NavKey): boolean {
-    if (this.lobby) return this.lobby.onNav?.(key) !== false;
+    if (this.search) return this.search.onNav?.(key) !== false;
     return key !== 'back';
   }
 
   onExit(): void {
-    this.lobby?.cancel();
+    this.search?.dispose();
     this.link?.close();
   }
 }
