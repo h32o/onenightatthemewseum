@@ -13,6 +13,8 @@ import {
 import { registerBuiltInLoaders } from '@babylonjs/loaders/dynamic'
 import { createPlayer } from '../player'
 import { createMuseumDecor } from '../Decor'
+import { createPhoneRig } from '../phone/phoneRig'
+import { createSkybox } from './helpers/skybox'
 
 registerBuiltInLoaders()
 
@@ -351,6 +353,8 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
   const light = new HemisphericLight('hemiLight', new Vector3(0, 0.7, 0), scene)
   light.intensity = 0.7
 
+  createSkybox(scene)
+
   // Chargement de toutes les salles alignées comme sur plan.png
   const loaded = ROOMS.map((room) =>
     ImportMeshAsync(room.url, scene)
@@ -383,6 +387,7 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
     const entree = ROOM_BY_ID.get('entree')!
     const spawnPos = new Vector3(entree.center.x, PLAYER_SPAWN_Y, entree.center.z)
     const player = createPlayer(scene, canvas, spawnPos)
+    createPhoneRig(scene, player.camera)
 
     let lastTeleportAt = 0
 
