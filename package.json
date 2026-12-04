@@ -1,0 +1,10 @@
+{
+  "name": "onenightatthemewseum-workspace",
+  "private": true,
+  "description": "Point d'entrée racine : transmet les commandes npm vers OneNightAtTheMewseum/",
+  "scripts": {
+    "dev": "npm run dev --prefix OneNightAtTheMewseum",
+    "build": "npm run build --prefix OneNightAtTheMewseum",
+    "preview": "npm run preview --prefix OneNightAtTheMewseum"
+  }
+}

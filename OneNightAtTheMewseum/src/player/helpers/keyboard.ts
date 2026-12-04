@@ -5,6 +5,11 @@ export type KeyboardState = Record<string, boolean>;
 const states: KeyboardState[] = [];
 let enabled = true;
 
+/** Faux quand le téléphone ou un mini-jeu prend la main sur le clavier. */
+export function isKeyboardEnabled(): boolean {
+  return enabled;
+}
+
 export function setKeyboardEnabled(value: boolean): void {
   enabled = value;
   setJoystickEnabled(value);

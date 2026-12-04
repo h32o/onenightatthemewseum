@@ -1,0 +1,274 @@
+{
+ "supermodelId": "kubik-one",
+ "webLabel": "Abri transformable KUBIK ONE",
+ "brandLabel": "QUECHUA",
+ "natureLabel": "abri transformable",
+ "museumExhibit": "Pièce exposée — salle Décathlon, concept 2046",
+ "catchline": "Un cube d'un mètre qui devient une maison de 5,6 m² en deux minutes trente, toit photovoltaïque déployé et plancher isolé.",
+ "description": "<p>KUBIK ONE tient dans un cube d'un mètre de côté, roulable à la main. Un noyau technique central commande le dépliage : le plancher s'ouvre en premier, les parois en toile se tendent, puis quatre vérins lèvent la toiture à 1,98 m.</p><p>Les deux pans de toiture portent une toile photovoltaïque qui alimente l'éclairage, la ventilation et deux prises. La façade vitrée s'ouvre sur un auvent inclinable.</p>",
+ "designedFor": "le voyageur au long cours et le secours d'urgence qui ont besoin d'un abri rigide, pas d'une tente",
+ "productBenefits": [
+  {
+   "productBenefitLabel": "déploiement",
+   "productBenefitValue": "Du cube à la maison en 2 min 30, par une seule personne, sans outil."
+  },
+  {
+   "productBenefitLabel": "autonomie",
+   "productBenefitValue": "Toile photovoltaïque sur les deux pans : éclairage, ventilation et deux prises."
+  },
+  {
+   "productBenefitLabel": "habitabilité",
+   "productBenefitValue": "5,6 m² de plancher isolé, 1,98 m sous toiture : on tient debout."
+  },
+  {
+   "productBenefitLabel": "tenue au vent",
+   "productBenefitValue": "Quatre ancres et une structure rigide : tenue annoncée jusqu'à 110 km/h."
+  },
+  {
+   "productBenefitLabel": "transport",
+   "productBenefitValue": "Replié, il roule sur ses quatre galets et passe une porte standard."
+  }
+ ],
+ "functionalities": [
+  {
+   "functionalityTitle": "LE NOYAU TECHNIQUE",
+   "functionalityValue": "Au centre du plancher, un bloc de 95 cm réunit la batterie, le régulateur solaire, la ventilation et la commande de dépliage. C'est la seule pièce électronique : tout le reste est mécanique."
+  },
+  {
+   "functionalityTitle": "PLANCHER ISOLÉ",
+   "functionalityValue": "Le plancher s'ouvre en deux volets et se verrouille à 26 cm du sol. Lames bois sur âme isolante : plus de condensation sous le matelas, plus de froid qui remonte."
+  },
+  {
+   "functionalityTitle": "PAROIS EN TOILE TENDUE",
+   "functionalityValue": "Les quatre parois sont des toiles tendues entre montants rigides, hauteur 1,45 m. Un liseré lumineux court en tête de paroi et sert d'éclairage d'ambiance."
+  },
+  {
+   "functionalityTitle": "FAÇADE VITRÉE",
+   "functionalityValue": "Un vantail vitré sur montants, plus un bandeau vitré latéral. On ferme sans se couper de l'extérieur, et la lumière traverse l'abri de part en part."
+  },
+  {
+   "functionalityTitle": "TOITURE SUR VÉRINS",
+   "functionalityValue": "Quatre vérins chromés lèvent la toiture à 1,98 m. Les deux pans s'inclinent pour évacuer l'eau et orienter la toile photovoltaïque vers le sud."
+  },
+  {
+   "functionalityTitle": "TOILE PHOTOVOLTAÏQUE",
+   "functionalityValue": "Les deux pans portent une toile souple de 2,6 m² crête. Par ciel clair, elle couvre la consommation quotidienne de l'abri et recharge le noyau en six heures."
+  },
+  {
+   "functionalityTitle": "AUVENT ET ANCRES",
+   "functionalityValue": "L'auvent de 1,9 m² se déploie côté façade sur deux mâts. Quatre ancres à visser reprennent les efforts de vent sans piquet supplémentaire."
+  },
+  {
+   "functionalityTitle": "MOBILIER INTÉGRÉ",
+   "functionalityValue": "Couchage et table basse sont pliés dans l'épaisseur du plancher et se relèvent une fois l'abri ouvert. Rien à transporter en plus."
+  }
+ ],
+ "structurationValues": [
+  {
+   "structurationTypeLabel": "niveau de pratique",
+   "structurationValueLabel": "tous niveaux",
+   "structurationValueStructurationTypeId": "1",
+   "structurationValueId": "1"
+  },
+  {
+   "structurationTypeLabel": "couchage",
+   "structurationValueLabel": "jusqu'à 4 personnes",
+   "structurationValueStructurationTypeId": "2",
+   "structurationValueId": "2"
+  },
+  {
+   "structurationTypeLabel": "surface déployée",
+   "structurationValueLabel": "5,6 m²",
+   "structurationValueStructurationTypeId": "3",
+   "structurationValueId": "3"
+  },
+  {
+   "structurationTypeLabel": "hauteur sous toiture",
+   "structurationValueLabel": "1980 mm",
+   "structurationValueStructurationTypeId": "4",
+   "structurationValueId": "4"
+  },
+  {
+   "structurationTypeLabel": "temps de déploiement",
+   "structurationValueLabel": "2 min 30",
+   "structurationValueStructurationTypeId": "5",
+   "structurationValueId": "5"
+  },
+  {
+   "structurationTypeLabel": "dimensions repliées",
+   "structurationValueLabel": "1,05 x 1,05 x 1,05 m",
+   "structurationValueStructurationTypeId": "6",
+   "structurationValueId": "6"
+  },
+  {
+   "structurationTypeLabel": "poids (en kg)",
+   "structurationValueLabel": "68 kg",
+   "structurationValueStructurationTypeId": "7",
+   "structurationValueId": "7"
+  },
+  {
+   "structurationTypeLabel": "puissance photovoltaïque",
+   "structurationValueLabel": "2,6 m² crête",
+   "structurationValueStructurationTypeId": "8",
+   "structurationValueId": "8"
+  },
+  {
+   "structurationTypeLabel": "capacité de la batterie (en kWh)",
+   "structurationValueLabel": "1,8 kWh",
+   "structurationValueStructurationTypeId": "9",
+   "structurationValueId": "9"
+  },
+  {
+   "structurationTypeLabel": "autonomie sans soleil",
+   "structurationValueLabel": "3 jours",
+   "structurationValueStructurationTypeId": "10",
+   "structurationValueId": "10"
+  },
+  {
+   "structurationTypeLabel": "résistance au vent",
+   "structurationValueLabel": "110 km/h",
+   "structurationValueStructurationTypeId": "11",
+   "structurationValueId": "11"
+  },
+  {
+   "structurationTypeLabel": "plage de température",
+   "structurationValueLabel": "-15 à 45 °C",
+   "structurationValueStructurationTypeId": "12",
+   "structurationValueId": "12"
+  },
+  {
+   "structurationTypeLabel": "colonne d'eau",
+   "structurationValueLabel": "5000 mm",
+   "structurationValueStructurationTypeId": "13",
+   "structurationValueId": "13"
+  },
+  {
+   "structurationTypeLabel": "matière principale",
+   "structurationValueLabel": "toile polyester enduite",
+   "structurationValueStructurationTypeId": "14",
+   "structurationValueId": "14"
+  },
+  {
+   "structurationTypeLabel": "structure",
+   "structurationValueLabel": "montants aluminium - vérins acier",
+   "structurationValueStructurationTypeId": "15",
+   "structurationValueId": "15"
+  }
+ ],
+ "models": [
+  {
+   "modelId": "kubik-vert",
+   "webLabel": "Abri transformable KUBIK ONE vert bivouac",
+   "colors": [
+    {
+     "colorId": "1",
+     "colorLabel": "vert bivouac",
+     "colorHexa": "#2f4f46"
+    }
+   ],
+   "composition": "Toile : 100% polyester enduit PU - Structure aluminium - Plancher bois sur âme isolante",
+   "sparePartsUrl": "https://www.decathlon.fr/search?Ntt=pieces+detachees+tente",
+   "url": "",
+   "medias": {
+    "images": {
+     "context": [],
+     "product": [
+      {
+       "url": "/decathlon/img/kubik-1.jpg"
+      },
+      {
+       "url": "/decathlon/img/kubik-2.jpg"
+      },
+      {
+       "url": "/decathlon/img/kubik-3.jpg"
+      }
+     ]
+    }
+   },
+   "skus": [
+    {
+     "size": "2 personnes",
+     "sizeValueLabel": "2 personnes",
+     "price": 4990.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 4990.0
+    },
+    {
+     "size": "4 personnes",
+     "sizeValueLabel": "4 personnes",
+     "price": 6490.0,
+     "availability": true,
+     "onlineAvailability": true,
+     "itemQuantity": 1,
+     "pricePerUnit": 6490.0
+    },
+    {
+     "size": "6 personnes",
+     "sizeValueLabel": "6 personnes",
+     "price": 8290.0,
+     "availability": false,
+     "onlineAvailability": false,
+     "itemQuantity": 1,
+     "pricePerUnit": 8290.0
+    }
+   ]
+  }
+ ],
+ "reviews": {},
+ "guarantee": "5\nStructure et vérins garantis 10 ans, toile photovoltaïque garantie 8 ans.",
+ "careInstructions": [
+  {
+   "name": "Replier l'abri sec : une toile rangée humide moisit en deux jours."
+  },
+  {
+   "name": "Rincer la toile photovoltaïque à l'eau claire, sans détergent."
+  },
+  {
+   "name": "Contrôler le serrage des quatre ancres après la première nuit de vent."
+  }
+ ],
+ "careSymbols": [
+  {
+   "careSymbolLabel": "Ne pas laver en machine."
+  },
+  {
+   "careSymbolLabel": "Ne pas nettoyer à sec."
+  },
+  {
+   "careSymbolLabel": "Séchage à l'air libre uniquement, à l'ombre."
+  }
+ ],
+ "maintenanceAdv": "Graisser les vérins une fois par an. Réimperméabiliser la toile tous les trois ans en usage intensif.",
+ "storageAdv": "Stocker replié, à l'abri du gel, batterie entre 40 et 60 %. Ne jamais empiler d'objets lourds sur la toiture repliée.",
+ "usageRestriction": "Ne pas déployer sur un sol en pente de plus de 8 % ni sur une surface meuble sans les platines d'ancrage. Charge maximale sur toiture : 40 kg de neige.",
+ "notice": "",
+ "url": "",
+ "sports": [
+  {
+   "sportLabel": "randonnée"
+  },
+  {
+   "sportLabel": "camping"
+  },
+  {
+   "sportLabel": "bivouac"
+  }
+ ],
+ "sportDisciplines": [
+  {
+   "name": "Trekking"
+  },
+  {
+   "name": "Camping"
+  }
+ ],
+ "climateImpactKgCO2e": {
+  "total": "186.4",
+  "use": "22.7",
+  "transport": "18.9",
+  "endOfLife": "11.3"
+ },
+ "labTests": "500 cycles de dépliage-repliage, soufflerie 110 km/h ancré, charge neige 40 kg, immersion du plancher 72 h."
+}
