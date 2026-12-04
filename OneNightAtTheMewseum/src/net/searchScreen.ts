@@ -8,6 +8,7 @@ export interface SearchCallbacks {
   onMatched(role: MatchRole, link: Link): void
   onMessage(message: unknown): void
   onCancel(): void
+  onPeerLeft(): void
 }
 
 const PANEL_X = 22
@@ -64,6 +65,7 @@ export function createSearchScreen(
   let waiting = false
   let finished = false
   let linked: Link | null = null
+  let peerGone = false
 
   const animate = window.setInterval(() => {
     dots = (dots + 1) % 4
@@ -97,7 +99,14 @@ export function createSearchScreen(
     },
     onMessage: (message) => callbacks.onMessage(message),
     onPeerLeft: () => {
-      if (stop()) return
+      if (finished) {
+        if (!linked || peerGone) return
+        peerGone = true
+        callbacks.onPeerLeft()
+        return
+      }
+
+      stop()
       callbacks.onCancel()
     },
     onError: (reason) => {

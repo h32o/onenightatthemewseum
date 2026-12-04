@@ -27,6 +27,13 @@ export function findMatch(game: string, handlers: MatchHandlers): MatchRequest {
 
   let matched = false
   let closed = false
+  let left = false
+
+  const peerLeft = () => {
+    if (left) return
+    left = true
+    handlers.onPeerLeft()
+  }
 
   const link: Link = {
     send: (message) => {
@@ -34,7 +41,10 @@ export function findMatch(game: string, handlers: MatchHandlers): MatchRequest {
         socket.send(JSON.stringify({ t: 'peer', data: message }))
       }
     },
-    close: () => socket.close(),
+    close: () => {
+      closed = true
+      socket.close()
+    },
     get open() {
       return socket.readyState === WebSocket.OPEN
     },

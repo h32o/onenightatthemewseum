@@ -49,6 +49,18 @@ export interface RoomConfig {
   scaling?: Vector3
 }
 
+const ROOM_EDGE = 0.4
+
+export function roomAt(position: Vector3): RoomId | null {
+  for (const room of ROOMS) {
+    if (Math.abs(position.x - room.center.x) > room.width / 2 - ROOM_EDGE) continue
+    if (Math.abs(position.z - room.center.z) > room.depth / 2 - ROOM_EDGE) continue
+    return room.id
+  }
+
+  return null
+}
+
 export const ROOMS: RoomConfig[] = [
   {
     id: 'entree',

@@ -10,6 +10,10 @@ Bun.serve({
   fetch(req, server) {
     const url = new URL(req.url)
 
+    if (url.pathname === '/health') {
+      return new Response('ok')
+    }
+
     if (url.pathname === '/ws') {
       const upgraded = server.upgrade(req, { data: { game: null, peer: null } })
       return upgraded ? undefined : new Response('upgrade refusé', { status: 400 })
