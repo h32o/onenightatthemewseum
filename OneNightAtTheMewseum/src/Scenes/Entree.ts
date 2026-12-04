@@ -74,7 +74,6 @@ export function createSceneEntree(canvas: HTMLCanvasElement): Scene {
   const player = createPlayer(sceneEntree, canvas);
   createWelcome(sceneEntree, player.camera);
   createPhoneRig(sceneEntree, player.camera);
-  createMusic();
 
   window.addEventListener("resize", () => engine.resize());
 

@@ -11,6 +11,19 @@ import {
 import { createPhone } from "./index";
 import { W, H } from "./phoneGui/constants";
 import { setKeyboardEnabled } from "../player/helpers/keyboard";
+import { decathlonApp, setPendingProduct } from "./apps/decathlonApp";
+
+/**
+ * Permet à la salle Décathlon (touche E) d'ouvrir le téléphone directement
+ * sur la fiche d'une pièce exposée, sans passer par un autre onglet.
+ */
+let openProduct: ((key: string) => void) | null = null;
+
+export function showPhoneProduct(key: string): boolean {
+  if (openProduct === null) return false;
+  openProduct(key);
+  return true;
+}
 
 const OPEN_TIME = 2.4;
 const RAISE_END = 0.45;
@@ -92,6 +105,17 @@ export function createPhoneRig(scene: Scene, camera: Camera): void {
       phone.setInputEnabled(false);
       window.addEventListener("resize", () => phone.fit(window.innerWidth));
       ready = true;
+
+      openProduct = (key: string) => {
+        setPendingProduct(key);
+        if (target !== 1) {
+          target = 1;
+          setKeyboardEnabled(false);
+          phone.setInputEnabled(false);
+        }
+        phone.goHome();
+        phone.openApp(decathlonApp);
+      };
     })
     .catch((error) => {
       console.error("Erreur lors du chargement du téléphone :", error);

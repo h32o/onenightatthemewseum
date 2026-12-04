@@ -1,5 +1,9 @@
 import { spawn, type ChildProcess } from 'node:child_process'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
 
 const SERVER_PORT = 3000
 
@@ -64,6 +68,17 @@ async function alreadyRunning(): Promise<boolean> {
 
 export default defineConfig({
   plugins: [matchmakingServer()],
+  // Sans cette liste, `vite build` ne génère que index.html : les pages
+  // secondaires marchent en dev mais sont absentes du site déployé.
+  build: {
+    rollupOptions: {
+      input: {
+        index: resolve(__dirname, 'index.html'),
+        decathlon: resolve(__dirname, 'decathlon.html'),
+        phone: resolve(__dirname, 'phone.html'),
+      },
+    },
+  },
   server: {
     host: true,
     allowedHosts: ['onenightatthemewseum.jrcan.dev'],
