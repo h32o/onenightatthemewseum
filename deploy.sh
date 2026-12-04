@@ -36,8 +36,8 @@ git fetch origin "$BRANCH"
 if [ "$LOCAL_CHANGES" = false ]; then
   echo "=== Fast-forward merge with remote ==="
   git merge --ff-only "origin/$BRANCH" || {
-    echo "Automatic merge not possible. Deployment aborted."
-    exit 1
+    echo "Fast-forward not possible; resetting to origin/$BRANCH."
+    git reset --hard "origin/$BRANCH"
   }
 else
   echo "=== Pulling with rebase (preserving local changes) ==="
