@@ -76,6 +76,7 @@ class PetitBacScreen implements PhoneScreen {
       },
       onMatched: (role, link) => {
         search.dispose();
+        this.search = undefined;
         this.clearMenu();
         this.clearStage();
         this.link = link;
@@ -85,11 +86,19 @@ class PetitBacScreen implements PhoneScreen {
         for (const message of pending.splice(0)) this.duel.receive(message);
       },
       onCancel: () => this.showMenu(),
+      onPeerLeft: () => this.endMatch(),
     });
 
     this.search = search;
     this.clearMenu();
     this.menu.addChild(search.view);
+  }
+
+  private endMatch(): void {
+    this.link?.close();
+    this.link = undefined;
+    this.duel = undefined;
+    this.showMenu();
   }
 
   onNav(key: NavKey): boolean {

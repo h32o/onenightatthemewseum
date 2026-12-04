@@ -14,10 +14,12 @@ import { registerBuiltInLoaders } from '@babylonjs/loaders/dynamic'
 import { createPlayer } from '../player'
 import { createMuseumDecor } from '../Decor'
 import { applyRoomSurfaces } from '../Decor/surfaces'
-import { ROOMS, ROOM_BY_ID, type RoomConfig, type RoomId } from './museumLayout'
+import { ROOMS, ROOM_BY_ID, roomAt, type RoomConfig, type RoomId } from './museumLayout'
 import { createPhoneRig } from '../phone/phoneRig'
 import { createProductHotspots } from './productHotspots'
 import { createSkybox } from './helpers/skybox'
+import { createWelcome } from '../ui/welcome'
+import { createMewsy } from '../ui/mewsy'
 
 registerBuiltInLoaders()
 
@@ -253,6 +255,8 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
     const entree = ROOM_BY_ID.get('entree')!
     const spawnPos = new Vector3(entree.center.x, PLAYER_SPAWN_Y, entree.center.z)
     const player = createPlayer(scene, canvas, spawnPos)
+    createWelcome(scene, player.camera)
+    const mewsy = createMewsy()
     createPhoneRig(scene, player.camera)
     createProductHotspots(scene, player)
 
@@ -260,6 +264,7 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
 
     scene.onBeforeRenderObservable.add(() => {
       const p = player.body.position
+      mewsy?.setRoom(roomAt(p))
 
       // Filet de sécurité : ramène à l'Entrée en cas de chute hors des sols
       if (p.y < -5) {

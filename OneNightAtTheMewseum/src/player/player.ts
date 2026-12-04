@@ -4,6 +4,9 @@ import { readGamepadAxes, watchGamepadConnection } from "./helpers/gamepad";
 import { computeMovement } from "./helpers/movement";
 import { createPlayerBody, BODY_HEIGHT } from "./helpers/body";
 import { createPlayerPhysics } from "./helpers/physics";
+import { createJoystick } from "./helpers/joystick";
+
+const TOUCH_SPEED = 1.6;
 
 export interface Player {
   camera: UniversalCamera;
@@ -32,6 +35,7 @@ export function createPlayer(
 
   const keys = createKeyboardState();
   const gamepad = watchGamepadConnection();
+  const joystick = createJoystick();
 
   scene.collisionsEnabled = true;
 
@@ -39,8 +43,22 @@ export function createPlayer(
   const physics = createPlayerPhysics(body);
 
   scene.onBeforeRenderObservable.add(() => {
+    const pad = readGamepadAxes(gamepad);
+    const stick = joystick?.axes ?? { x: 0, y: 0 };
+
+    const mergedX = pad.x + stick.x;
+    const mergedY = pad.y + stick.y;
+    const length = Math.hypot(mergedX, mergedY);
+    const axes =
+      length > 1 ? { x: mergedX / length, y: mergedY / length } : { x: mergedX, y: mergedY };
+    const touching = Math.abs(stick.x) > 0.02 || Math.abs(stick.y) > 0.02;
+
     physics.update(
-      computeMovement(camera, { keys, axes: readGamepadAxes(gamepad) }),
+      computeMovement(
+        camera,
+        { keys, axes, speed: touching ? TOUCH_SPEED : 1 },
+        scene.getEngine().getDeltaTime() / 1000,
+      ),
     );
 
     // View stays at eye level on top of the physics body.

@@ -1,3 +1,5 @@
+import { setJoystickEnabled } from "./joystick";
+
 export type KeyboardState = Record<string, boolean>;
 
 const states: KeyboardState[] = [];
@@ -10,6 +12,7 @@ export function isKeyboardEnabled(): boolean {
 
 export function setKeyboardEnabled(value: boolean): void {
   enabled = value;
+  setJoystickEnabled(value);
   if (value) return;
 
   for (const keys of states) {

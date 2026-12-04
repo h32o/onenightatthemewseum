@@ -6,9 +6,39 @@ import { defineConfig, type Plugin } from 'vite'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
 const SERVER_PORT = 3000
+const HEALTH_URL = `http://127.0.0.1:${SERVER_PORT}/health`
+const ROOT_URL = `http://127.0.0.1:${SERVER_PORT}/`
+const SPAWN_ATTEMPTS = 4
+const POLL_STEP = 150
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+async function responds(url: string): Promise<boolean> {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(400) })
+    return response.ok
+  } catch {
+    return false
+  }
+}
+
+async function serverAlive(): Promise<boolean> {
+  if (await responds(HEALTH_URL)) return true
+  return responds(ROOT_URL)
+}
+
+async function waitFor(predicate: () => Promise<boolean>, timeout: number): Promise<boolean> {
+  const deadline = Date.now() + timeout
+  while (Date.now() < deadline) {
+    if (await predicate()) return true
+    await wait(POLL_STEP)
+  }
+  return predicate()
+}
 
 function matchmakingServer(): Plugin {
   let child: ChildProcess | null = null
+  let restarting = false
 
   const stop = () => {
     if (!child) return
@@ -16,9 +46,7 @@ function matchmakingServer(): Plugin {
     child = null
   }
 
-  const start = async () => {
-    if (await alreadyRunning()) return
-
+  const spawnOnce = () => {
     const command = process.versions.bun ? process.execPath : 'bun'
     const spawned = spawn(command, ['server/index.ts'], {
       cwd: process.cwd(),
@@ -28,13 +56,28 @@ function matchmakingServer(): Plugin {
 
     spawned.on('error', () => {
       console.warn('[matchmaking] bun introuvable — lance `bun run server` dans un autre terminal')
-      child = null
+      if (child === spawned) child = null
     })
     spawned.on('exit', () => {
-      child = null
+      if (child === spawned) child = null
     })
 
     child = spawned
+  }
+
+  const start = async () => {
+    if (await serverAlive()) return
+
+    for (let attempt = 0; attempt < SPAWN_ATTEMPTS; attempt += 1) {
+      spawnOnce()
+      if (await waitFor(serverAlive, 5000)) return
+      stop()
+      await wait(400)
+    }
+
+    console.warn(
+      `[matchmaking] serveur injoignable sur :${SERVER_PORT} — lance \`bun run server\` dans un autre terminal`,
+    )
   }
 
   return {
@@ -47,22 +90,18 @@ function matchmakingServer(): Plugin {
       process.once('exit', stop)
 
       server.watcher.on('change', (file) => {
-        if (!file.includes('/server/')) return
+        if (!file.includes('/server/') || restarting) return
+
+        restarting = true
         stop()
-        setTimeout(() => void start(), 300)
+        void (async () => {
+          await waitFor(async () => !(await serverAlive()), 4000)
+          await start()
+        })().finally(() => {
+          restarting = false
+        })
       })
     },
-  }
-}
-
-async function alreadyRunning(): Promise<boolean> {
-  try {
-    const response = await fetch(`http://localhost:${SERVER_PORT}/`, {
-      signal: AbortSignal.timeout(600),
-    })
-    return response.ok
-  } catch {
-    return false
   }
 }
 
@@ -83,7 +122,7 @@ export default defineConfig({
     host: true,
     allowedHosts: ['onenightatthemewseum.jrcan.dev'],
     proxy: {
-      '/ws': { target: `ws://localhost:${SERVER_PORT}`, ws: true },
+      '/ws': { target: `ws://127.0.0.1:${SERVER_PORT}`, ws: true },
     },
   },
   preview: {

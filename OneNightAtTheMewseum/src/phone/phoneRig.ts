@@ -24,6 +24,7 @@ export function showPhoneProduct(key: string): boolean {
   openProduct(key);
   return true;
 }
+import { createPhoneButton } from "./phoneButton";
 
 const OPEN_TIME = 2.4;
 const RAISE_END = 0.45;
@@ -121,13 +122,23 @@ export function createPhoneRig(scene: Scene, camera: Camera): void {
       console.error("Erreur lors du chargement du téléphone :", error);
     });
 
-  window.addEventListener("keydown", (event) => {
-    if (event.repeat || event.key.toLowerCase() !== "p" || !ready) return;
+  const button = createPhoneButton(() => toggle());
+
+  function toggle() {
+    if (!ready) return;
+
     target = target === 1 ? 0 : 1;
     if (target === 1) {
       setKeyboardEnabled(false);
       phone.setInputEnabled(false);
     }
+
+    button?.setOpen(target === 1);
+  }
+
+  window.addEventListener("keydown", (event) => {
+    if (event.repeat || event.key.toLowerCase() !== "p") return;
+    toggle();
   });
 
   scene.onBeforeRenderObservable.add(() => {

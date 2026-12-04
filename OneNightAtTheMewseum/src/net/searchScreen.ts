@@ -8,6 +8,7 @@ export interface SearchCallbacks {
   onMatched(role: MatchRole, link: Link): void
   onMessage(message: unknown): void
   onCancel(): void
+  onPeerLeft(): void
 }
 
 const PANEL_X = 22
@@ -63,6 +64,8 @@ export function createSearchScreen(
   let pulseT = 0
   let waiting = false
   let finished = false
+  let linked: Link | null = null
+  let peerGone = false
 
   const animate = window.setInterval(() => {
     dots = (dots + 1) % 4
@@ -90,12 +93,20 @@ export function createSearchScreen(
       if (finished) return
       window.clearInterval(animate)
       finished = true
+      linked = link
       status.text = 'Adversaire trouvé !'
       callbacks.onMatched(role, link)
     },
     onMessage: (message) => callbacks.onMessage(message),
     onPeerLeft: () => {
-      if (stop()) return
+      if (finished) {
+        if (!linked || peerGone) return
+        peerGone = true
+        callbacks.onPeerLeft()
+        return
+      }
+
+      stop()
       callbacks.onCancel()
     },
     onError: (reason) => {
@@ -108,17 +119,22 @@ export function createSearchScreen(
     },
   })
 
+  const teardown = () => {
+    window.clearInterval(animate)
+    finished = true
+    if (!linked) request.cancel()
+  }
+
   function cancel(): void {
     if (stop()) return
-    request.cancel()
+    teardown()
     callbacks.onCancel()
   }
 
   return {
     view,
     onExit: () => {
-      stop()
-      request.cancel()
+      teardown()
     },
     onNav: () => {
       cancel()
@@ -126,8 +142,7 @@ export function createSearchScreen(
     },
     cancel,
     dispose: () => {
-      stop()
-      request.cancel()
+      teardown()
     },
   }
 }
