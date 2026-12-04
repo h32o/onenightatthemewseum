@@ -97,7 +97,7 @@ export const EN: Record<string, string> = {
   "Vélo volant": "Flying bike",
   "Abri transformable": "Transforming shelter",
   "Toutes les fiches": "All product sheets",
-  "Dont les produits 2026": "Including the 2026 products",
+  "Dont les produits 2026": "The three pieces side by side",
   "Les pièces exposées dans la salle": "The pieces on display in the room",
   "La fiche s’ouvre dans le téléphone": "The sheet opens in the phone",
   "‹ Retour": "‹ Back",

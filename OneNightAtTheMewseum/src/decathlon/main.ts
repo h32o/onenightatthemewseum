@@ -1,4 +1,6 @@
-// Doit rester le premier import : la langue s'installe avant tout dessin.
+// Doivent rester les premiers imports : le dictionnaire de la page, puis la
+// couche de traduction, avant tout rendu.
+import './i18n-setup'
 import '../i18n/install'
 import './style.css'
 import {
@@ -16,6 +18,7 @@ import { normalize, type Product } from './model'
 import { LEVELS, type Level } from './profile'
 import { buildGuide } from './sizing'
 import { renderProduct, speechText, type ViewState } from './render'
+import { IS_EN, t, tr } from '../i18n'
 
 interface CatalogEntry {
   key: string
@@ -24,13 +27,17 @@ interface CatalogEntry {
 }
 
 /** Pour ajouter un produit : déposer son JSON et ajouter une ligne ici. */
-const CATALOG: CatalogEntry[] = [
+const FULL_CATALOG: (CatalogEntry & { frenchOnly?: boolean })[] = [
   { key: 'volta', label: 'VOLTA V1', file: 'volta.json' },
   { key: 'aether', label: 'AETHER R2', file: 'aether.json' },
   { key: 'kubik', label: 'KUBIK ONE', file: 'kubik.json' },
-  { key: 'chaussettes', label: 'Chaussettes RS 100', file: 'chaussettes.json' },
-  { key: 'velo', label: 'Gravel GRVL AF', file: 'velo.json' },
+  // Données d'origine de Decathlon France, pas encore traduites : elles ne
+  // s'affichent que dans le musée français.
+  { key: 'chaussettes', label: 'Chaussettes RS 100', file: 'chaussettes.json', frenchOnly: true },
+  { key: 'velo', label: 'Gravel GRVL AF', file: 'velo.json', frenchOnly: true },
 ]
+
+const CATALOG: CatalogEntry[] = FULL_CATALOG.filter((entry) => !(IS_EN && entry.frenchOnly === true))
 
 const cache = new Map<string, Product>()
 
@@ -99,7 +106,7 @@ function paint(product: Product): void {
   main.innerHTML = renderProduct(state)
   must<HTMLElement>('[data-role="archetype"]').textContent = state.archetype.label
   must<HTMLElement>('[data-role="archetype-note"]').textContent = state.archetype.tagline
-  document.title = `${product.name} — Smart description`
+  document.title = `${t(product.name)} — Smart description`
 }
 
 async function show(key: string, options: { focus?: boolean } = {}): Promise<void> {
@@ -117,7 +124,7 @@ async function show(key: string, options: { focus?: boolean } = {}): Promise<voi
     sizingValue = buildGuide(product).start
     paint(product)
     status.textContent = ''
-    announce(`Fiche ${product.name} affichée.`)
+    announce(tr(`Fiche ${product.name} affichée.`, `${t(product.name)} page shown.`))
     if (options.focus === true) {
       must<HTMLElement>('#titre-produit').focus()
     }
@@ -192,7 +199,7 @@ function wireEvents(): void {
       level = levelButton.dataset.level as Level
       renderLevels()
       repaint()
-      announce(`Niveau de lecture : ${levelButton.textContent ?? ''}.`)
+      announce(tr(`Niveau de lecture : ${levelButton.textContent ?? ''}.`, `Reading level: ${levelButton.textContent ?? ''}.`))
       return
     }
 
@@ -214,7 +221,7 @@ function wireEvents(): void {
     } else if (action === 'audio') {
       toggleSpeech()
     } else if (action === 'panier') {
-      announce('Démonstration : le panier n’est pas connecté.')
+      announce(t('Démonstration : le panier n’est pas connecté.'))
       must<HTMLElement>('[data-role="status"]').textContent =
         'Démonstration : le panier n’est pas connecté.'
     }

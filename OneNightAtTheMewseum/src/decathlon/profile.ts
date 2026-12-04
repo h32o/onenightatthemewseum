@@ -1,5 +1,7 @@
 import type { Benefit, Product, Spec } from './model'
 import { groupSpecs } from './model'
+import { IS_EN, toEnglish } from '../i18n'
+import { EXPLAIN_EN, LABELS_EN } from './profile.en'
 
 /**
  * Niveau 4 — moteur contextuel.
@@ -197,7 +199,11 @@ const DICTIONARY: Record<string, Translation> = {
   },
   'poids (en kg)': {
     label: 'Poids',
-    explain: (value) => `${value} : se porte à l'épaule pour monter un escalier, sans être une plume.`,
+    // Le commentaire dépend du poids réel : 10 kg se portent, 68 kg se roulent.
+    explain: (value) =>
+      kilos(value) <= 15
+        ? `${value} : se porte à l'épaule pour monter un escalier, sans être une plume.`
+        : `${value} : trop lourd pour se porter longtemps, il se déplace en roulant.`,
     weight: 7,
   },
   'charge maximale': {
@@ -223,7 +229,11 @@ const DICTIONARY: Record<string, Translation> = {
   },
   'matière principale': {
     label: 'Matière',
-    explain: (value) => `Surtout du ${value} : doux au pied et respirant.`,
+    // « Doux au pied » ne vaut que pour une matière textile portée.
+    explain: (value) =>
+      /coton|laine|mérinos/i.test(value)
+        ? `Surtout du ${value} : doux au pied et respirant.`
+        : `Matière principale : ${value}.`,
     weight: 9,
   },
   conditionnement: {
@@ -279,6 +289,12 @@ const DICTIONARY: Record<string, Translation> = {
   },
 }
 
+/** « 10,5 kg » → 10.5 ; renvoie l'infini si la valeur n'est pas un poids. */
+export function kilos(value: string): number {
+  const match = value.replace(',', '.').match(/([\d.]+)\s*kg/i)
+  return match === null ? Number.POSITIVE_INFINITY : Number.parseFloat(match[1] ?? '')
+}
+
 /** Valeurs héritées d'un référentiel plus large, sans intérêt pour ce produit. */
 function isNoise(spec: Spec): boolean {
   return /non concern|sans objet/i.test(spec.value)
@@ -299,9 +315,22 @@ export function readableSpecs(product: Product, level: Level): ReadableSpec[] {
   const specs = groupSpecs(product.specs).filter((spec) => level === 'expert' || !isNoise(spec))
 
   const mapped = specs.map((spec) => {
-    const translation = DICTIONARY[spec.label.toLowerCase()]
+    const key = spec.label.toLowerCase()
+    const translation = DICTIONARY[key]
+    const label = translation ? translation.label : spec.label
+    if (IS_EN) {
+      // En anglais : libellé et valeur traduits, explication écrite en anglais.
+      const value = toEnglish(spec.value)
+      const explainEn = EXPLAIN_EN[key]
+      return {
+        label: LABELS_EN[label] ?? toEnglish(label),
+        value,
+        explanation: explainEn !== undefined && level !== 'expert' ? explainEn(value) : '',
+        weight: translation ? translation.weight : 1,
+      }
+    }
     return {
-      label: translation ? translation.label : spec.label,
+      label,
       value: spec.value,
       explanation: translation && level !== 'expert' ? translation.explain(spec.value) : '',
       weight: translation ? translation.weight : 1,
@@ -309,7 +338,7 @@ export function readableSpecs(product: Product, level: Level): ReadableSpec[] {
   })
 
   if (level === 'expert') {
-    return mapped.sort((left, right) => left.label.localeCompare(right.label, 'fr'))
+    return mapped.sort((left, right) => left.label.localeCompare(right.label, IS_EN ? 'en' : 'fr'))
   }
 
   const sorted = mapped.sort((left, right) => right.weight - left.weight)
@@ -342,6 +371,9 @@ export function contentBudget(level: Level): number {
 
 export function levelIntro(product: Product, level: Level): string {
   const nature = product.nature || 'produit'
+  if (IS_EN && level === 'debutant') {
+    return `The essentials on this ${toEnglish(nature)}, without jargon: what it is for, and how to choose.`
+  }
   if (level === 'debutant') {
     return `L'essentiel sur ${nature === 'chaussettes' ? 'ces' : 'ce'} ${nature}, sans jargon : à quoi ça sert, et comment choisir.`
   }

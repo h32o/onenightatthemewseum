@@ -47,6 +47,18 @@ for (const [fr, en] of Object.entries(EN)) {
   OUTPUTS.add(normalizeKey(en))
 }
 
+/**
+ * Ajoute des traductions venues d'un autre module (la page Decathlon a les
+ * siennes). À appeler avant l'import de ./install pour que le premier passage
+ * sur le HTML statique en profite.
+ */
+export function registerTranslations(entries: Record<string, string>): void {
+  for (const [fr, en] of Object.entries(entries)) {
+    TABLE.set(normalizeKey(fr), en)
+    OUTPUTS.add(normalizeKey(en))
+  }
+}
+
 /** Traduction d'un texte français vers l'anglais, sans tenir compte de la langue courante. */
 export function toEnglish(text: string): string {
   if (text === '') return text
