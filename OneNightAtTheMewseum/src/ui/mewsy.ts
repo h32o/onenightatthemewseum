@@ -1,6 +1,6 @@
-import frameA from "../assets/images/spritesMiaou/miaousprite3.svg";
-import frameB from "../assets/images/spritesMiaou/miaousprite1.svg";
-import frameC from "../assets/images/spritesMiaou/miaousprite2.svg";
+import frameIdle from "../assets/images/spritesMiaou/miaousprite1.svg";
+import frameBlink from "../assets/images/spritesMiaou/miaousprite3.svg";
+import frameOpen from "../assets/images/spritesMiaou/miaousprite2.svg";
 import type { RoomId } from "../Scenes/museumLayout";
 import {
   MEWSY_EXHAUSTED,
@@ -15,7 +15,7 @@ const MIN_BUBBLE_TIME = 6000;
 const MAX_BUBBLE_TIME = 20000;
 const BLINK_DELAY = 4000;
 const BLINK_STEP = 140;
-const frames = [frameA, frameB, frameC].map((frame) => {
+const frames = [frameIdle, frameBlink, frameOpen].map((frame) => {
   const image = document.createElement("img");
   image.src = frame;
   return image;
