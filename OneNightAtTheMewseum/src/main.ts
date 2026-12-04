@@ -1,3 +1,5 @@
+// Doit rester le premier import : la langue s'installe avant tout dessin.
+import './i18n/install'
 import './style.css'
 import { createMuseumScene } from './Scenes/Museum'
 import { createMusic } from './audio/music'
