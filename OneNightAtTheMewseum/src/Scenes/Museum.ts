@@ -13,6 +13,7 @@ import {
 import { registerBuiltInLoaders } from '@babylonjs/loaders/dynamic'
 import { createPlayer } from '../player'
 import { createMuseumDecor } from '../Decor'
+import { applyRoomSurfaces } from '../Decor/surfaces'
 import { ROOMS, ROOM_BY_ID, type RoomConfig, type RoomId } from './museumLayout'
 
 registerBuiltInLoaders()
@@ -231,6 +232,8 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
         for (const mesh of result.meshes) {
           mesh.checkCollisions = true
         }
+        // Habillage de la coque : sans cela les GLB sortent en blanc par défaut
+        applyRoomSurfaces(scene, room.id, result.meshes)
         console.log(`${room.name} chargée :`, result.meshes.map((m) => m.name))
       })
       .catch((error) => console.error(`Erreur ${room.name} :`, error))

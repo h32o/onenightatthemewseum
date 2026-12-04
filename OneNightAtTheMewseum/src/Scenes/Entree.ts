@@ -72,9 +72,9 @@ export function createSceneEntree(canvas: HTMLCanvasElement): Scene {
       console.error("Erreur lors du chargement du GLB :", error);
     });
 
-  const camera = createPlayer(sceneEntree, canvas);
-  createWelcome(sceneEntree, camera);
-  createPhoneRig(sceneEntree, camera);
+  const player = createPlayer(sceneEntree, canvas);
+  createWelcome(sceneEntree, player.camera);
+  createPhoneRig(sceneEntree, player.camera);
   createMusic();
 
   window.addEventListener("resize", () => engine.resize());
