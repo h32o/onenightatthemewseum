@@ -20,11 +20,17 @@ body,
     top: 3vh;
     left: 50%;
     width: min(70vw, 860px);
+    height: auto;
     transform: translateX(-50%);
     pointer-events: none;
     z-index: 10;
+    opacity: 0;
+    transition: opacity 2.4s ease-out;
+    filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.6));
+}
+
+.welcome-visible {
     opacity: 1;
-    transition: opacity 1s ease-out;
 }
 
 .welcome-leaving {
@@ -80,3 +86,117 @@ body,
     will-change: transform;
 }
 
+.phone-button {
+    position: fixed;
+    left: 24px;
+    bottom: 178px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 26px;
+    line-height: 1;
+    color: #ffffff;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, rgba(38, 54, 96, 0.88), rgba(12, 18, 34, 0.72));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    z-index: 21;
+}
+
+
+.mewsy {
+    position: fixed;
+    right: 20px;
+    bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    z-index: 16;
+    pointer-events: none;
+}
+
+.mewsy-sprite {
+    width: 132px;
+    height: auto;
+    pointer-events: auto;
+    cursor: pointer;
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
+    animation: mewsy-bob 4.2s ease-in-out infinite;
+    transform-origin: 50% 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mewsy-bubble {
+    max-width: 300px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(10, 16, 32, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    color: #e8ecf8;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+}
+
+.mewsy-bubble-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.mewsy-hint {
+    color: #9fb0e8;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes mewsy-bob {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+@media (max-width: 520px) {
+    .mewsy-sprite {
+        width: 96px;
+    }
+
+    .mewsy-bubble {
+        max-width: 220px;
+        font-size: 12.5px;
+    }
+
+    .joystick {
+        left: 16px;
+        bottom: 20px;
+        width: 112px;
+        height: 112px;
+    }
+
+    .joystick-knob {
+        width: 50px;
+        height: 50px;
+        margin: -25px 0 0 -25px;
+    }
+
+    .phone-button {
+        left: 16px;
+        bottom: 148px;
+        width: 54px;
+        height: 54px;
+        font-size: 23px;
+    }
+}

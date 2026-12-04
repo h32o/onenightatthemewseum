@@ -16,9 +16,11 @@ import { createMuseumDecor } from '../Decor'
 import { setupTrainRide, triggerBlackShake } from '../Decor/trainRide'
 import { getMetroPortals } from '../Decor/metroRoom'
 import { applyRoomSurfaces } from '../Decor/surfaces'
-import { ROOMS, ROOM_BY_ID, type RoomConfig, type RoomId } from './museumLayout'
+import { ROOMS, ROOM_BY_ID, roomAt, type RoomConfig, type RoomId } from './museumLayout'
 import { createPhoneRig } from '../phone/phoneRig'
 import { createSkybox } from './helpers/skybox'
+import { createWelcome } from '../ui/welcome'
+import { createMewsy } from '../ui/mewsy'
 
 registerBuiltInLoaders()
 
@@ -258,6 +260,8 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
     const entree = ROOM_BY_ID.get('entree')!
     const spawnPos = new Vector3(entree.center.x, PLAYER_SPAWN_Y, entree.center.z)
     const player = createPlayer(scene, canvas, spawnPos)
+    createWelcome(scene, player.camera)
+    const mewsy = createMewsy()
     createPhoneRig(scene, player.camera)
     // Séquence de départ : monter dans le wagon de l'Entrée = quitter le musée (trajet 35 min)
     setupTrainRide(scene, player)
@@ -266,6 +270,7 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
 
     scene.onBeforeRenderObservable.add(() => {
       const p = player.body.position
+      mewsy?.setRoom(roomAt(p))
 
       // Filet de sécurité : ramène à l'Entrée en cas de chute hors des sols
       if (p.y < -5) {
