@@ -63,6 +63,7 @@ export function createSearchScreen(
   let pulseT = 0
   let waiting = false
   let finished = false
+  let linked: Link | null = null
 
   const animate = window.setInterval(() => {
     dots = (dots + 1) % 4
@@ -90,6 +91,7 @@ export function createSearchScreen(
       if (finished) return
       window.clearInterval(animate)
       finished = true
+      linked = link
       status.text = 'Adversaire trouvé !'
       callbacks.onMatched(role, link)
     },
@@ -108,17 +110,22 @@ export function createSearchScreen(
     },
   })
 
+  const teardown = () => {
+    window.clearInterval(animate)
+    finished = true
+    if (!linked) request.cancel()
+  }
+
   function cancel(): void {
     if (stop()) return
-    request.cancel()
+    teardown()
     callbacks.onCancel()
   }
 
   return {
     view,
     onExit: () => {
-      stop()
-      request.cancel()
+      teardown()
     },
     onNav: () => {
       cancel()
@@ -126,8 +133,7 @@ export function createSearchScreen(
     },
     cancel,
     dispose: () => {
-      stop()
-      request.cancel()
+      teardown()
     },
   }
 }

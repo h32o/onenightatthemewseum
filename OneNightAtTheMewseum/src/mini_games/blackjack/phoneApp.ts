@@ -53,6 +53,7 @@ class BlackjackScreen implements PhoneScreen {
       },
       onMatched: (role, link) => {
         search.dispose();
+        this.search = undefined;
         this.clear();
         this.link = link;
         this.duel = new DuelScene(role, link);
