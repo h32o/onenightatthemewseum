@@ -1,5 +1,9 @@
 import { Container, Graphics, Text } from 'pixi.js';
 import { W, STATUS_H } from './constants';
+import { LANG } from '../../i18n';
+
+/** Dates et heures au format du pays où l'on se trouve. */
+const LOCALE = LANG === 'en' ? 'en-GB' : 'fr-FR';
 
 export class StatusBar extends Container {
   private clock = new Text({ text: '', style: { fill: '#ffffff', fontSize: 13, fontWeight: '600' } });
@@ -23,7 +27,7 @@ export class StatusBar extends Container {
     this.acc += dtMs;
     if (this.acc >= 1000) {
       this.acc = 0;
-      this.clock.text = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      this.clock.text = new Date().toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' });
     }
   }
 }

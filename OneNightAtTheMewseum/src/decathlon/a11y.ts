@@ -1,3 +1,5 @@
+import { LANG } from '../i18n'
+
 /**
  * Niveau 3 — accessibilité augmentée.
  *
@@ -86,7 +88,7 @@ export class Speaker {
 
     this.synth.cancel()
     const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = 'fr-FR'
+    utterance.lang = LANG === 'en' ? 'en-GB' : 'fr-FR'
     utterance.rate = 1
     utterance.onend = onEnd
     utterance.onerror = onEnd

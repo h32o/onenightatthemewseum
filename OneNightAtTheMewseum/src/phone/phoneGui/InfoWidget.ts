@@ -1,5 +1,9 @@
 import { Container, Graphics, Text } from 'pixi.js';
 import { phoneInfo } from './phoneInfo';
+import { LANG } from '../../i18n';
+
+/** Dates et heures au format du pays où l'on se trouve. */
+const LOCALE = LANG === 'en' ? 'en-GB' : 'fr-FR';
 
 export const WIDGET_W = 328;
 export const WIDGET_H = 150;
@@ -35,9 +39,9 @@ export class InfoWidget extends Container {
 
   private refresh() {
     const d = phoneInfo.now();
-    this.day.text = d.toLocaleDateString('fr-FR', { weekday: 'long' }).toUpperCase();
-    this.time.text = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    this.date.text = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    this.day.text = d.toLocaleDateString(LOCALE, { weekday: 'long' }).toUpperCase();
+    this.time.text = d.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' });
+    this.date.text = d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'long' });
     const w = phoneInfo.weather;
     this.icon.text = w.icon;
     this.temp.text = `${Math.round(w.temp)}°`;

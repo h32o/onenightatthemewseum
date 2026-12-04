@@ -2,6 +2,7 @@ import { Container, Graphics, Text } from 'pixi.js'
 import { W, H, STATUS_H, HOME_H } from '../phoneGui/constants'
 import type { AppDef, NavKey, PhoneScreen } from '../phoneGui/types'
 import { FicheFrame, FICHE_FRAME_STYLE } from './ficheFrame'
+import { withLang } from '../../i18n'
 
 /**
  * App « Decathlon » du téléphone : les fiches produit caméléon des pièces
@@ -31,7 +32,9 @@ const MARGIN = 14
 
 function ficheUrl(key: string): string {
   const base = `${import.meta.env.BASE_URL}decathlon.html?embed=1`
-  return key === '' ? base : `${base}&produit=${encodeURIComponent(key)}`
+  const url = key === '' ? base : `${base}&produit=${encodeURIComponent(key)}`
+  // La fiche suit le pays où l'on se trouve.
+  return withLang(url)
 }
 
 function injectStyle(): void {

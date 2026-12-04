@@ -1,4 +1,5 @@
 import type { Offer, Product } from './model'
+import { t, tr } from '../i18n'
 
 /**
  * Niveau 2 — guide des tailles intelligent.
@@ -107,7 +108,7 @@ export function buildGuide(product: Product): SizingGuide {
     return {
       kind,
       question: 'Vous dormez à combien ?',
-      unit: ' pers.',
+      unit: tr(' pers.', ' ppl'),
       min: 1,
       max,
       step: 1,
@@ -166,21 +167,31 @@ export function recommend(product: Product, value: number): SizingAnswer {
   if (chosen === undefined) return { size: '', offer: null, message: '' }
 
   const offer = product.offers.find((item) => item.size === chosen.size) ?? null
-  const unit = kind === 'stature' ? ' cm' : kind === 'couchage' ? ' personnes' : ''
+  const unit = kind === 'stature' ? ' cm' : kind === 'couchage' ? tr(' personnes', ' people') : ''
+  const size = t(chosen.size)
 
   let message: string
   if (exact === undefined) {
-    message = `${value}${unit} sort de la grille proposée : la taille ${chosen.size} est la plus proche.`
+    message = tr(
+      `${value}${unit} sort de la grille proposée : la taille ${size} est la plus proche.`,
+      `${value}${unit} is outside the size chart: size ${size} is the closest.`,
+    )
   } else if (kind === 'couchage') {
-    message = `À ${value}, la version ${chosen.size} est la plus juste.`
+    message = tr(`À ${value}, la version ${size} est la plus juste.`, `For ${value}, the ${size} version is the best fit.`)
   } else if (kind === 'stature') {
-    message = `Pour ${value} cm, la taille ${chosen.size} (${chosen.from}–${chosen.to} cm) est la plus cohérente.`
+    message = tr(
+      `Pour ${value} cm, la taille ${size} (${chosen.from}–${chosen.to} cm) est la plus cohérente.`,
+      `At ${value} cm, size ${size} (${chosen.from}–${chosen.to} cm) is the best match.`,
+    )
   } else {
-    message = `La pointure ${value} entre dans la taille ${chosen.size}.`
+    message = tr(`La pointure ${value} entre dans la taille ${size}.`, `Shoe size ${value} fits size ${size}.`)
   }
 
   if (offer !== null && !offer.available) {
-    message += ' Attention, cette taille est indisponible en ligne pour le moment.'
+    message += tr(
+      ' Attention, cette taille est indisponible en ligne pour le moment.',
+      ' Note: this size is currently unavailable online.',
+    )
   }
 
   return { size: chosen.size, offer, message }
