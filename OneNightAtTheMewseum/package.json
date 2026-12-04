@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "bun server/index.ts",
+    "start": "bun run build && bun run server"
   },
   "devDependencies": {
     "typescript": "~5.9.3",

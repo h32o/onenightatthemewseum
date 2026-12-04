@@ -1,0 +1,96 @@
+const PORT = Number(process.env.PORT ?? 3000)
+const DIST = `${import.meta.dir}/../dist`
+
+type Client = Bun.ServerWebSocket<{ game: string | null; peer: Client | null }>
+
+const waiting = new Map<string, Client[]>()
+
+Bun.serve({
+  port: PORT,
+  fetch(req, server) {
+    const url = new URL(req.url)
+
+    if (url.pathname === '/ws') {
+      const upgraded = server.upgrade(req, { data: { game: null, peer: null } })
+      return upgraded ? undefined : new Response('upgrade refusé', { status: 400 })
+    }
+
+    return serveStatic(url.pathname)
+  },
+  websocket: {
+    message(ws, raw) {
+      let message: { t?: string; game?: string; data?: unknown }
+      try {
+        message = JSON.parse(String(raw))
+      } catch {
+        return
+      }
+
+      if (message.t === 'join') queue(ws, String(message.game ?? 'default'))
+      else if (message.t === 'peer' && ws.data.peer) {
+        ws.data.peer.send(JSON.stringify({ t: 'peer', data: message.data }))
+      }
+    },
+    close(ws) {
+      drop(ws)
+    },
+  },
+})
+
+function queue(ws: Client, game: string): void {
+  if (ws.data.peer) return
+  ws.data.game = game
+
+  const list = waiting.get(game) ?? []
+  const other = list.shift()
+
+  if (!other || other.data.peer) {
+    list.push(ws)
+    waiting.set(game, list)
+    ws.send(JSON.stringify({ t: 'waiting' }))
+    return
+  }
+
+  waiting.set(game, list)
+  ws.data.peer = other
+  other.data.peer = ws
+  ws.send(JSON.stringify({ t: 'matched', role: 'guest' }))
+  other.send(JSON.stringify({ t: 'matched', role: 'host' }))
+}
+
+function drop(ws: Client): void {
+  const list = ws.data.game ? waiting.get(ws.data.game) : undefined
+  if (list) waiting.set(ws.data.game!, list.filter((client) => client !== ws))
+
+  const peer = ws.data.peer
+  if (peer) {
+    peer.data.peer = null
+    peer.send(JSON.stringify({ t: 'peer-left' }))
+    ws.data.peer = null
+  }
+}
+
+async function serveStatic(pathname: string): Promise<Response> {
+  if (pathname.includes('..')) return new Response('requête invalide', { status: 400 })
+
+  const path = pathname === '/' ? '/index.html' : pathname
+  const file = Bun.file(`${DIST}${path}`)
+
+  if (await file.exists()) {
+    return new Response(file, {
+      headers: {
+        'content-type': file.type,
+        'cache-control': path.startsWith('/assets/')
+          ? 'public, max-age=31536000, immutable'
+          : 'no-cache',
+      },
+    })
+  }
+
+  const index = Bun.file(`${DIST}/index.html`)
+  if (await index.exists()) return new Response(index, { headers: { 'content-type': 'text/html' } })
+
+  return new Response('build manquant — lance `bun run build`', { status: 404 })
+}
+
+console.log(`Musée en ligne sur http://0.0.0.0:${PORT}`)

@@ -7,7 +7,7 @@ import {
 import { createShoe, dealerShouldHit, handValue, settle } from './logic'
 import { CardView } from './CardView'
 import { Button } from './Button'
-import type { Link } from '../../net/peer'
+import type { Link } from '../../net/link'
 
 export type DuelRole = 'host' | 'guest'
 
