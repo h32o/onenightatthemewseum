@@ -1,3 +1,5 @@
+// Doit rester le premier import : la langue s'installe avant tout dessin.
+import './i18n/install'
 import { createPhone } from './phone';
 import { detectDevice, watchInput } from './phone/phoneGui/device';
 

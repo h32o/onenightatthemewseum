@@ -10,6 +10,7 @@ import {
   Vector3,
 } from '@babylonjs/core'
 import { FLOOR_TOP_Y, flatMat } from './common'
+import { t as traduire } from '../i18n'
 import { seatProp } from './placement'
 
 /**
@@ -115,7 +116,9 @@ export function createArtIADecor(scene: Scene): void {
     { text: '« Ne nous oublie pas. »', ref: 'DERNIER MESSAGE HUMAIN DE L\u2019ARCHIVE' },
   ]
   const wrapText = (ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] => {
-    const words = text.split(' ')
+    // La citation est traduite avant d'être coupée : en anglais, les retours à
+    // la ligne doivent suivre la largeur des mots anglais, pas des mots français.
+    const words = traduire(text).split(' ')
     const lines: string[] = []
     let line = ''
     for (const word of words) {

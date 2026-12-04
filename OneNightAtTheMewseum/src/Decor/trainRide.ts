@@ -11,6 +11,25 @@ import {
 import type { Player } from '../player'
 import { FLOOR_TOP_Y } from './common'
 import { createNightStation } from './nightStation'
+import { IS_EN, otherLang, t as traduire, tr, withLang } from '../i18n'
+import { askConfirm } from '../ui/confirmDialog'
+
+/**
+ * Le train fait office d'Eurotunnel : il relie le musée français au musée
+ * anglais. Arriver au terminus recharge le site dans l'autre langue, et le
+ * voyageur apparaît sur le quai de la gare d'arrivée.
+ */
+const ARRIVAL_PARAM = 'arrivee'
+const DESTINATION = IS_EN ? 'Calais' : 'Folkestone'
+
+/** Vrai quand on vient de descendre du train dans ce pays-ci. */
+export function arrivingByTrain(): boolean {
+  try {
+    return new URLSearchParams(window.location.search).get(ARRIVAL_PARAM) === 'gare'
+  } catch {
+    return false
+  }
+}
 
 /**
  * Séquence de départ : quand le joueur monte dans le wagon (portes est),
@@ -79,10 +98,10 @@ export function setupTrainRide(scene: Scene, player: Player): void {
   kctx.textAlign = 'center'
   kctx.fillStyle = '#ffd98a'
   kctx.font = 'bold 44px sans-serif'
-  kctx.fillText('SKIP ▸ RETOUR MUSÉE', 256, 70)
+  kctx.fillText('SORTIE ▸ QUITTER LE TRAIN', 256, 70)
   kctx.fillStyle = '#cfeaff'
   kctx.font = 'bold 30px sans-serif'
-  kctx.fillText('approchez-vous pour sauter les 35 min', 256, 124)
+  kctx.fillText('approchez-vous pour descendre', 256, 124)
   skipTex.update()
 
   const skipSign = MeshBuilder.CreatePlane('train_skip_sign', { width: 2.6, height: 0.8 }, scene)
@@ -109,7 +128,7 @@ export function setupTrainRide(scene: Scene, player: Player): void {
   ctx.fillText('MÉTRO · SORTIE', 256, 78)
   ctx.fillStyle = '#ffd98a'
   ctx.font = 'bold 40px sans-serif'
-  ctx.fillText('TRAJET : 35 MIN', 256, 148)
+  ctx.fillText(tr(`DIRECTION ${DESTINATION.toUpperCase()} · 35 MIN`, `TO ${DESTINATION.toUpperCase()} · 35 MIN`), 256, 148)
   signTex.update()
 
   const sign = MeshBuilder.CreatePlane('train_sign', { width: 2.4, height: 0.9 }, scene)
@@ -169,6 +188,36 @@ export function setupTrainRide(scene: Scene, player: Player): void {
   let hudMessage = ''
   let reArmAt = 0
   let returnCooldownUntil = 0
+  let askingToLeave = false
+  let crossing = false
+
+  // Arrivée par le tunnel : on descend du train sur le quai d'arrivée.
+  if (arrivingByTrain()) {
+    player.teleport(arrivalSpawn.clone(), Math.PI)
+    returnCooldownUntil = performance.now() + 4000
+    window.setTimeout(() => {
+      flashHud(
+        `<div style="font-size:20px;color:#ffd98a;letter-spacing:.2em">${tr('BIENVENUE EN FRANCE', 'WELCOME TO ENGLAND')}</div>` +
+          `<div style="color:#cfeaff">${tr('Le musée vous attend derrière le portail', 'The museum awaits beyond the portal')}</div>`,
+        5000,
+      )
+    }, 400)
+    // Un rafraîchissement ne doit pas refaire descendre du train.
+    const clean = new URL(window.location.href)
+    clean.searchParams.delete(ARRIVAL_PARAM)
+    window.history.replaceState(null, '', clean.pathname + clean.search + clean.hash)
+  }
+
+  /** Le train est arrivé de l'autre côté : on change de pays, donc de langue. */
+  const crossTheChannel = (): void => {
+    if (crossing) return
+    crossing = true
+    blackout.style.transition = 'opacity .4s'
+    blackout.style.opacity = '1'
+    const target = new URL(withLang(window.location.pathname, otherLang()), window.location.href)
+    target.searchParams.set(ARRIVAL_PARAM, 'gare')
+    window.setTimeout(() => window.location.assign(target.pathname + target.search), 450)
+  }
 
   const flashHud = (html: string, durationMs: number): void => {
     hud.innerHTML = html
@@ -213,15 +262,34 @@ export function setupTrainRide(scene: Scene, player: Player): void {
       }
     }
 
-    // 2) SKIP : la porte de devant du wagon raccourcit le trajet → retour musée
-    if (active && p.z > SKIP_ZONE.z0 && p.z < SKIP_ZONE.z1 && p.x > SKIP_ZONE.x0 && p.x < SKIP_ZONE.x1) {
-      active = false
-      if (trainRoot) trainRoot.position.y = WAGON_BASE_Y
-      flashBlack(800)
-      player.teleport(SPAWN.clone(), 0)
-      flashHud('<div style="color:#ffd98a">Trajet sauté — retour au musée ✓</div>', 3000)
-      reArmAt = now + 5000
-      return
+    // 2) porte de devant du wagon : on demande avant de laisser descendre
+    if (
+      active &&
+      !askingToLeave &&
+      p.z > SKIP_ZONE.z0 && p.z < SKIP_ZONE.z1 && p.x > SKIP_ZONE.x0 && p.x < SKIP_ZONE.x1
+    ) {
+      askingToLeave = true
+      void askConfirm({
+        title: traduire('Voulez-vous quitter le train ?'),
+        message: tr(
+          `Vous descendrez à ${DESTINATION}, dans le musée anglais.`,
+          `You will get off at ${DESTINATION}, in the French museum.`,
+        ),
+        yes: traduire('Oui, descendre'),
+        no: traduire('Non, rester'),
+      }).then((leave) => {
+        askingToLeave = false
+        if (!active) return
+        if (leave) {
+          // Descendre du train, c'est arriver de l'autre côté du tunnel.
+          if (trainRoot) trainRoot.position.y = WAGON_BASE_Y
+          active = false
+          crossTheChannel()
+        } else {
+          // On reste : retour dans l'allée, hors de la zone de la porte.
+          player.teleport(SEAT_POSITION.clone(), 0)
+        }
+      })
     }
 
     // 3) fin d'affichage du HUD (TERMINUS ou message éphémère)
@@ -230,10 +298,8 @@ export function setupTrainRide(scene: Scene, player: Player): void {
       hud.style.display = 'none'
       if (hudMessage === 'terminus') {
         if (trainRoot) trainRoot.position.y = WAGON_BASE_Y
-        // le train a traversé le tunnel : choc noir, puis Gare de Nuit face au portail
-        flashBlack(900)
-        player.teleport(arrivalSpawn.clone(), Math.PI)
-        returnCooldownUntil = now + 3000
+        // le train a traversé le tunnel : on arrive dans l'autre pays
+        crossTheChannel()
       }
       hudMessage = ''
     }
@@ -297,7 +363,9 @@ export function setupTrainRide(scene: Scene, player: Player): void {
     }
 
     // HUD : juste le chrono, rien d'autre
-    hud.innerHTML = `<div style="font-size:40px;font-weight:700;color:#ffffff">${fmt(remaining)}</div>`
+    hud.innerHTML =
+      `<div style="font-size:40px;font-weight:700;color:#ffffff">${fmt(remaining)}</div>` +
+      `<div style="font-size:12px;color:#7fd0ff">${tr('→ ' + DESTINATION, '→ ' + DESTINATION)}</div>`
   })
 }
 

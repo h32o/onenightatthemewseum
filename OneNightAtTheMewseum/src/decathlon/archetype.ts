@@ -1,4 +1,5 @@
 import type { Product } from './model'
+import { tr } from '../i18n'
 
 /**
  * Moteur d'archétype : c'est lui qui rend la fiche « caméléon ».
@@ -106,13 +107,19 @@ function collectSignals(product: Product): Signal[] {
     },
     {
       label: 'Densité technique',
-      detail: `${specCount} caractéristique${specCount > 1 ? 's' : ''}`,
+      detail: tr(
+        `${specCount} caractéristique${specCount > 1 ? 's' : ''}`,
+        `${specCount} feature${specCount > 1 ? 's' : ''}`,
+      ),
       weight: 0.18,
       score: clamp01(specCount / 20) * 0.18,
     },
     {
       label: 'Discours produit',
-      detail: `${functionalityCount} bloc${functionalityCount > 1 ? 's' : ''} de contenu`,
+      detail: tr(
+        `${functionalityCount} bloc${functionalityCount > 1 ? 's' : ''} de contenu`,
+        `${functionalityCount} content block${functionalityCount > 1 ? 's' : ''}`,
+      ),
       weight: 0.18,
       score: clamp01(functionalityCount / 10) * 0.18,
     },
@@ -138,7 +145,10 @@ function collectSignals(product: Product): Signal[] {
       label: 'Garantie',
       detail: hasLifetimeGuarantee(product)
         ? 'garantie à vie sur une partie'
-        : `${(product.guarantee.split('\n')[0] ?? '').trim() || '—'} an(s)`,
+        : tr(
+            `${(product.guarantee.split('\n')[0] ?? '').trim() || '—'} an(s)`,
+            `${(product.guarantee.split('\n')[0] ?? '').trim() || '—'} year(s)`,
+          ),
       weight: 0.05,
       score: hasLifetimeGuarantee(product) ? 0.05 : 0,
     },

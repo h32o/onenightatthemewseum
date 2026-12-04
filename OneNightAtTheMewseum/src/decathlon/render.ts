@@ -3,6 +3,9 @@ import { basePrice, hasLifetimeGuarantee, lotSize, type Archetype } from './arch
 import type { Product } from './model'
 import { contentBudget, levelIntro, rankBenefits, readableSpecs, type Level } from './profile'
 import { buildGuide, recommend } from './sizing'
+import { LANG, t, tr } from '../i18n'
+
+const LOCALE = LANG === 'en' ? 'en-GB' : 'fr-FR'
 
 /** Échappement systématique : les textes viennent d'un flux externe. */
 export function esc(value: string): string {
@@ -41,7 +44,7 @@ export function safeHtml(html: string): string {
 }
 
 function euro(value: number): string {
-  return value.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })
+  return value.toLocaleString(LOCALE, { style: 'currency', currency: 'EUR' })
 }
 
 function stars(score: number): string {
@@ -67,12 +70,12 @@ function renderGallery(product: Product): string {
     .slice(0, 4)
     .map(
       (url, index) =>
-        `<img src="${esc(url)}" alt="${esc(product.name)}, vue ${index + 2}" loading="lazy" decoding="async">`,
+        `<img src="${esc(url)}" alt="${esc(t(product.name))}, ${tr('vue', 'view')} ${index + 2}" loading="lazy" decoding="async">`,
     )
     .join('')
 
   return `<div class="gallery">
-    <img class="gallery__main" src="${esc(first ?? '')}" alt="${esc(product.name)}" decoding="async">
+    <img class="gallery__main" src="${esc(first ?? '')}" alt="${esc(t(product.name))}" decoding="async">
     <div class="gallery__thumbs">${thumbs}</div>
   </div>`
 }
@@ -87,20 +90,20 @@ function renderHero(state: ViewState): string {
     product.rating === null
       ? ''
       : `<p class="rating"><span aria-hidden="true">${stars(product.rating.score)}</span>
-         <strong>${product.rating.score.toFixed(2)}</strong> sur 5
-         <span class="muted">(${product.rating.count.toLocaleString('fr-FR')} avis)</span></p>`
+         <strong>${product.rating.score.toFixed(2)}</strong> ${tr('sur 5', 'out of 5')}
+         <span class="muted">(${product.rating.count.toLocaleString(LOCALE)} ${tr('avis', 'reviews')})</span></p>`
 
   const priceBlock =
     price <= 0
       ? ''
       : `<p class="price"><span class="price__value">${euro(price)}</span>
-         ${lot > 1 ? `<span class="price__unit">soit ${euro(unit)} la paire, lot de ${lot}</span>` : ''}</p>`
+         ${lot > 1 ? `<span class="price__unit">${tr(`soit ${euro(unit)} la paire, lot de ${lot}`, `that is ${euro(unit)} per pair, pack of ${lot}`)}</span>` : ''}</p>`
 
   return `<section class="hero" aria-labelledby="titre-produit">
     ${renderGallery(product)}
     <div class="hero__body">
       ${product.exhibit === '' ? '' : `<p class="exhibit">${esc(product.exhibit)}</p>`}
-      <p class="eyebrow">${esc(product.brand)} · ${esc(product.nature)}</p>
+      <p class="eyebrow">${esc(product.brand)} · ${esc(t(product.nature))}</p>
       <h1 id="titre-produit">${esc(product.name)}</h1>
       ${rating}
       <p class="catchline">${esc(product.catchline)}</p>
@@ -130,10 +133,11 @@ function renderWhy(archetype: Archetype): string {
 
   return `<section class="why" aria-labelledby="titre-why">
     <h2 id="titre-why">Pourquoi cette page a cette tête</h2>
-    <p>Aucun gabarit n’est associé à un produit. La mise en page est déduite des
-    données : ces signaux donnent un score de technicité de <strong>${percent} %</strong>,
-    qui bascule la fiche en « ${esc(archetype.label)} ».</p>
-    <div class="gauge" role="img" aria-label="Score de technicité : ${percent} pour cent">
+    <p>${tr(
+      `Aucun gabarit n’est associé à un produit. La mise en page est déduite des données : ces signaux donnent un score de technicité de <strong>${percent} %</strong>, qui bascule la fiche en « ${esc(archetype.label)} ».`,
+      `No template is tied to a product. The layout is derived from the data: these signals give a technicity score of <strong>${percent}%</strong>, which switches the page to “${esc(t(archetype.label))}”.`,
+    )}</p>
+    <div class="gauge" role="img" aria-label="${tr(`Score de technicité : ${percent} pour cent`, `Technicity score: ${percent} percent`)}">
       <div class="gauge__fill" style="width:${percent}%"></div>
     </div>
     <table class="why__table">
@@ -201,7 +205,7 @@ function renderLot(product: Product): string {
     .join('')
 
   return `<div class="lot">
-    <p class="lot__headline"><strong>Lot de ${lot}</strong> ${lot > 1 ? `— ${euro(unit)} la paire` : ''}</p>
+    <p class="lot__headline"><strong>${tr(`Lot de ${lot}`, `Pack of ${lot}`)}</strong> ${lot > 1 ? `— ${euro(unit)} ${tr('la paire', 'per pair')}` : ''}</p>
     <p>Un lot, une seule taille : inutile de vérifier paire par paire.</p>
     ${colors === '' ? '' : `<ul class="swatches">${colors}</ul>`}
   </div>`
@@ -252,7 +256,7 @@ function renderFunctionalities(state: ViewState): string {
   const hidden = state.product.functionalities.length - list.length
   const note =
     hidden > 0
-      ? `<p class="muted">${hidden} autre(s) bloc(s) disponible(s) en profil « Je connais ».</p>`
+      ? `<p class="muted">${tr(`${hidden} autre(s) bloc(s) disponible(s) en profil « Je connais ».`, `${hidden} more section(s) available in the “Expert” profile.`)}</p>`
       : ''
 
   return `<div class="accordion">${items}${note}</div>`
@@ -264,13 +268,16 @@ function renderWorkshop(product: Product): string {
   const blocks: string[] = []
   const [years, ...guaranteeRest] = product.guarantee.split('\n')
   const duration = /^\d+$/.test((years ?? '').trim())
-    ? `${(years ?? '').trim()} an${Number.parseInt(years ?? '0', 10) > 1 ? 's' : ''}`
+    ? tr(
+        `${(years ?? '').trim()} an${Number.parseInt(years ?? '0', 10) > 1 ? 's' : ''}`,
+        `${(years ?? '').trim()} year${Number.parseInt(years ?? '0', 10) > 1 ? 's' : ''}`,
+      )
     : (years ?? '')
   const guaranteeDetail = guaranteeRest.join(' ').trim()
 
   blocks.push(`<div class="tile">
     <h3>Garantie</h3>
-    <p><strong>${esc(duration || 'Non précisée')}</strong>${guaranteeDetail === '' ? '' : ` — ${esc(guaranteeDetail)}`}</p>
+    <p><strong>${esc(duration || t('Non précisée'))}</strong>${guaranteeDetail === '' ? '' : ` — ${esc(t(guaranteeDetail))}`}</p>
     ${hasLifetimeGuarantee(product) ? '<p class="badge">Garantie à vie incluse</p>' : ''}
   </div>`)
 
@@ -293,7 +300,7 @@ function renderWorkshop(product: Product): string {
   if (product.labTests !== '') {
     blocks.push(`<div class="tile">
       <h3>Tests en laboratoire</h3>
-      <p>${esc(product.labTests.slice(0, 320))}${product.labTests.length > 320 ? '…' : ''}</p>
+      <p>${esc(t(product.labTests).slice(0, 320))}${t(product.labTests).length > 320 ? '…' : ''}</p>
     </div>`)
   }
 
@@ -451,12 +458,15 @@ export function speechText(state: ViewState): string {
   const { product } = state
   const price = basePrice(product)
   const parts = [
-    `${product.brand}, ${product.name}.`,
-    product.catchline,
-    price > 0 ? `Prix : ${price.toFixed(2)} euros.` : '',
+    `${product.brand}, ${t(product.name)}.`,
+    t(product.catchline),
+    price > 0 ? tr(`Prix : ${price.toFixed(2)} euros.`, `Price: ${price.toFixed(2)} euros.`) : '',
     product.rating === null
       ? ''
-      : `Note moyenne ${product.rating.score.toFixed(1)} sur 5 pour ${product.rating.count} avis.`,
+      : tr(
+          `Note moyenne ${product.rating.score.toFixed(1)} sur 5 pour ${product.rating.count} avis.`,
+          `Average rating ${product.rating.score.toFixed(1)} out of 5 from ${product.rating.count} reviews.`,
+        ),
     ...rankBenefits(product.benefits, state.level)
       .slice(0, 3)
       .map((benefit) => `${benefit.label} : ${benefit.value}`),
