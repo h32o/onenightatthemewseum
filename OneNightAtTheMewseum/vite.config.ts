@@ -1,5 +1,6 @@
 import { spawn, type ChildProcess } from 'node:child_process'
-import { dirname, resolve } from 'node:path'
+import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 
@@ -105,8 +106,57 @@ function matchmakingServer(): Plugin {
   }
 }
 
+function offlineCache(): Plugin {
+  return {
+    name: 'offline-cache',
+    apply: 'build',
+    closeBundle() {
+      const dist = resolve('dist')
+      const files = listFiles(dist)
+        .map((file) => `/${file.split('\\').join('/')}`)
+        .filter((file) => file !== '/sw.js' && !file.endsWith('.map'))
+
+      const version = fingerprint(
+        files.map((file) => `${file}:${statSync(join(dist, file)).size}`).join('|'),
+      )
+      const template = readFileSync('sw.js', 'utf8')
+      const precache = JSON.stringify(['/', ...files].sort())
+
+      const output = template
+        .replace('__VERSION__', () => version)
+        .replace('__PRECACHE__', () => precache)
+
+      writeFileSync(join(dist, 'sw.js'), output)
+    },
+  }
+}
+
+function listFiles(dir: string, base = dir): string[] {
+  const entries = readdirSync(dir, { withFileTypes: true })
+  const files: string[] = []
+
+  for (const entry of entries) {
+    const path = join(dir, entry.name)
+    if (entry.isDirectory()) files.push(...listFiles(path, base))
+    else files.push(relative(base, path))
+  }
+
+  return files
+}
+
+function fingerprint(value: string): string {
+  let hash = 2166136261
+
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index)
+    hash = Math.imul(hash, 16777619)
+  }
+
+  return (hash >>> 0).toString(16)
+}
+
 export default defineConfig({
-  plugins: [matchmakingServer()],
+  plugins: [matchmakingServer(), offlineCache()],
   // Sans cette liste, `vite build` ne génère que index.html : les pages
   // secondaires marchent en dev mais sont absentes du site déployé.
   build: {

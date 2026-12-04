@@ -1,12 +1,14 @@
 import { Scene, UniversalCamera, Vector3, type Mesh } from "@babylonjs/core";
 import { createKeyboardState } from "./helpers/keyboard";
-import { readGamepadAxes, watchGamepadConnection } from "./helpers/gamepad";
+import { readGamepadAxes, readGamepadLook, watchGamepadConnection } from "./helpers/gamepad";
 import { computeMovement } from "./helpers/movement";
 import { createPlayerBody, BODY_HEIGHT } from "./helpers/body";
 import { createPlayerPhysics } from "./helpers/physics";
 import { createJoystick } from "./helpers/joystick";
 
 const TOUCH_SPEED = 1.6;
+const LOOK_SPEED = 2.2;
+const LOOK_LIMIT = 1.2;
 
 export interface Player {
   camera: UniversalCamera;
@@ -45,7 +47,9 @@ export function createPlayer(
 
   scene.onBeforeRenderObservable.add(() => {
     const pad = readGamepadAxes(gamepad);
+    const look = readGamepadLook(gamepad);
     const stick = joystick?.axes ?? { x: 0, y: 0 };
+    const frame = Math.min(scene.getEngine().getDeltaTime() / 1000, 0.05);
 
     const mergedX = pad.x + stick.x;
     const mergedY = pad.y + stick.y;
@@ -61,6 +65,14 @@ export function createPlayer(
         scene.getEngine().getDeltaTime() / 1000,
       ),
     );
+
+    if (look.x !== 0 || look.y !== 0) {
+      camera.rotation.y -= look.x * LOOK_SPEED * frame;
+      camera.rotation.x = Math.max(
+        -LOOK_LIMIT,
+        Math.min(LOOK_LIMIT, camera.rotation.x - look.y * LOOK_SPEED * frame),
+      );
+    }
 
     // View stays at eye level on top of the physics body.
     camera.position.copyFrom(body.position);
