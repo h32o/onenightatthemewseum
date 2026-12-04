@@ -13,7 +13,7 @@ import {
 import { registerBuiltInLoaders } from '@babylonjs/loaders/dynamic'
 import { createPlayer } from '../player'
 import { createMuseumDecor } from '../Decor'
-import { setupTrainRide, triggerBlackShake } from '../Decor/trainRide'
+import { arrivingByTrain, setupTrainRide, triggerBlackShake } from '../Decor/trainRide'
 import { getMetroPortals } from '../Decor/metroRoom'
 import { applyRoomSurfaces } from '../Decor/surfaces'
 import { ROOMS, ROOM_BY_ID, roomAt, type RoomConfig, type RoomId } from './museumLayout'
@@ -264,7 +264,8 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
     const entree = ROOM_BY_ID.get('entree')!
     const spawnPos = new Vector3(entree.center.x, PLAYER_SPAWN_Y, entree.center.z)
     const player = createPlayer(scene, canvas, spawnPos)
-    createWelcome(scene, player.camera)
+    // Descendre du train n'est pas une arrivée au musée : pas d'écran-titre.
+    if (!arrivingByTrain()) createWelcome(scene, player.camera)
     const mewsy = createMewsy()
     createVisitorBadge()
     createTutorial()
