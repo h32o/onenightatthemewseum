@@ -73,7 +73,15 @@ function drop(ws: Client): void {
 async function serveStatic(pathname: string): Promise<Response> {
   if (pathname.includes('..')) return new Response('requête invalide', { status: 400 })
 
-  const path = pathname === '/' ? '/index.html' : pathname
+  let decoded: string
+  try {
+    decoded = decodeURIComponent(pathname)
+  } catch {
+    return new Response('requête invalide', { status: 400 })
+  }
+  if (decoded.includes('..')) return new Response('requête invalide', { status: 400 })
+
+  const path = decoded === '/' ? '/index.html' : decoded
   const file = Bun.file(`${DIST}${path}`)
 
   if (await file.exists()) {
@@ -85,6 +93,10 @@ async function serveStatic(pathname: string): Promise<Response> {
           : 'no-cache',
       },
     })
+  }
+
+  if (path.startsWith('/assets/') || path.endsWith('.mp3')) {
+    return new Response('asset introuvable', { status: 404 })
   }
 
   const index = Bun.file(`${DIST}/index.html`)
