@@ -12,7 +12,6 @@ import { registerBuiltInLoaders } from "@babylonjs/loaders/dynamic";
 import { createPlayer } from "../player";
 import { createWelcome } from "../ui/welcome";
 import { createPhoneRig } from "../phone/phoneRig";
-import { createMusic } from "../audio/music";
 import { createSkybox } from "./helpers/skybox";
 
 registerBuiltInLoaders();

@@ -15,6 +15,8 @@ import { createPlayer } from '../player'
 import { createMuseumDecor } from '../Decor'
 import { applyRoomSurfaces } from '../Decor/surfaces'
 import { ROOMS, ROOM_BY_ID, type RoomConfig, type RoomId } from './museumLayout'
+import { createPhoneRig } from '../phone/phoneRig'
+import { createSkybox } from './helpers/skybox'
 
 registerBuiltInLoaders()
 
@@ -214,6 +216,8 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
   // pouvoir recevoir toutes les lumières de la scène (hémisphérique + 8 points)
   ;(scene.defaultMaterial as StandardMaterial).maxSimultaneousLights = 8
 
+  createSkybox(scene)
+
   // Chargement de toutes les salles alignées comme sur plan.png
   const loaded = ROOMS.map((room) =>
     ImportMeshAsync(room.url, scene)
@@ -248,6 +252,7 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
     const entree = ROOM_BY_ID.get('entree')!
     const spawnPos = new Vector3(entree.center.x, PLAYER_SPAWN_Y, entree.center.z)
     const player = createPlayer(scene, canvas, spawnPos)
+    createPhoneRig(scene, player.camera)
 
     let lastTeleportAt = 0
 
