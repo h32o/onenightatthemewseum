@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>Phone test</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0a0a12; overflow: hidden; }
+      body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+
+      #phone {
+        position: relative;
+        aspect-ratio: 9 / 16;
+        overflow: hidden;
+      }
+      #overlay { position: absolute; inset: 0; pointer-events: none; }
+
+      html[data-device="desktop"] #phone {
+        height: min(90dvh, 900px);
+        border-radius: 36px;
+        box-shadow: 0 0 0 8px #181822, 0 20px 60px rgba(0, 0, 0, 0.6);
+      }
+      html[data-device="tablet"] #phone {
+        height: min(94dvh, 1000px);
+        max-width: 96vw;
+        border-radius: 32px;
+        box-shadow: 0 0 0 6px #181822;
+      }
+      html[data-device="phone"] #phone {
+        height: min(100dvh, calc(100vw * 16 / 9));
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      #hint {
+        position: fixed; bottom: 10px; left: 0; right: 0;
+        text-align: center; color: #7d85a8; font-size: 13px; display: none;
+      }
+      html[data-input="keyboard"][data-device="desktop"] #hint { display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="phone"><div id="overlay"></div></div>
+    <div id="hint">← ↑ ↓ → naviguer · Entrée ouvrir · Échap retour</div>
+    <script type="module" src="/src/phone-test.ts"></script>
+  </body>
+</html>
