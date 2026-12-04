@@ -13,6 +13,8 @@ import {
 import { registerBuiltInLoaders } from '@babylonjs/loaders/dynamic'
 import { createPlayer } from '../player'
 import { createMuseumDecor } from '../Decor'
+import { setupTrainRide, triggerBlackShake } from '../Decor/trainRide'
+import { getMetroPortals } from '../Decor/metroRoom'
 import { applyRoomSurfaces } from '../Decor/surfaces'
 import { ROOMS, ROOM_BY_ID, roomAt, type RoomConfig, type RoomId } from './museumLayout'
 import { createPhoneRig } from '../phone/phoneRig'
@@ -53,6 +55,8 @@ interface TeleportPortal {
   halfWidth: number
   triggerDepth: number
   destinationName: string
+  /** Orientation du regard à l'arrivée (radians) */
+  arriveYaw?: number
 }
 
 const PORTAL_WIDTH = 3.4
@@ -247,6 +251,8 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
   )
 
   const portals = createPortals(scene)
+  // Portails Entrée ↔ Station de Métro (salle dédiée à l'ouest)
+  portals.push(...getMetroPortals())
   createMuseumDecor(scene)
 
   // Un seul joueur pour tout le musée, créé une fois les salles en place :
@@ -258,6 +264,8 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
     createWelcome(scene, player.camera)
     const mewsy = createMewsy()
     createPhoneRig(scene, player.camera)
+    // Séquence de départ : monter dans le wagon de l'Entrée = quitter le musée (trajet 35 min)
+    setupTrainRide(scene, player)
     createProductHotspots(scene, player)
 
     let lastTeleportAt = 0
@@ -285,7 +293,10 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
 
         if (inside) {
           lastTeleportAt = now
-          player.teleport(portal.target)
+          if (portal.destinationName === 'Station Métro') {
+            triggerBlackShake(900)
+          }
+          player.teleport(portal.target, portal.arriveYaw)
           console.log(`Téléportation vers : ${portal.destinationName}`)
           break
         }
