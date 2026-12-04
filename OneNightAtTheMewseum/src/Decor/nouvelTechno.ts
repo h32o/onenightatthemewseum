@@ -10,6 +10,7 @@ import {
   Vector3,
 } from '@babylonjs/core'
 import { FLOOR_TOP_Y, flatMat } from './common'
+import { seatProp } from './placement'
 
 /**
  * Décor de Nouvelles technologies : long présentoir rectangulaire avec
@@ -37,9 +38,11 @@ export function createNouvelTechnoDecor(scene: Scene): void {
     alpha: 0.75,
   })
 
-  // 5 bornes circulaires alignées avec cube holographique flottant
+  // Bornes circulaires alignées avec cube holographique flottant.
+  // Le créneau central (40.75) est laissé libre : il est occupé par le socle
+  // de la carte QTX, qui sinon se superposait exactement à la borne.
   const holos: Mesh[] = []
-  const xs = [29.75, 35.25, 40.75, 46.25, 51.75]
+  const xs = [29.75, 35.25, 46.25, 51.75]
   xs.forEach((x, i) => {
     const pod = MeshBuilder.CreateCylinder(
       `techno_pod_${i}`,
@@ -93,6 +96,14 @@ export function createNouvelTechnoDecor(scene: Scene): void {
   )
     .then((result) => {
       result.meshes[0].parent = qtxRoot
+      // Le GLB est modelise loin de son origine : sans recalage la carte est
+      // enfoncee dans le socle et debordee d'environ 1,2 m vers le nord.
+      seatProp(scene, qtxRoot, {
+        x: CENTER_X,
+        z: CENTER_Z,
+        baseY: FLOOR_TOP_Y + 0.85,
+        maxTop: 4.4,
+      })
       console.log('QTX 30 077 chargée :', result.meshes.map((m) => m.name))
     })
     .catch((error) => console.error('Erreur QTX :', error))

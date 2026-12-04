@@ -16,6 +16,7 @@ import { createMuseumDecor } from '../Decor'
 import { applyRoomSurfaces } from '../Decor/surfaces'
 import { ROOMS, ROOM_BY_ID, roomAt, type RoomConfig, type RoomId } from './museumLayout'
 import { createPhoneRig } from '../phone/phoneRig'
+import { createProductHotspots } from './productHotspots'
 import { createSkybox } from './helpers/skybox'
 import { createWelcome } from '../ui/welcome'
 import { createMewsy } from '../ui/mewsy'
@@ -257,6 +258,7 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
     createWelcome(scene, player.camera)
     const mewsy = createMewsy()
     createPhoneRig(scene, player.camera)
+    createProductHotspots(scene, player)
 
     let lastTeleportAt = 0
 

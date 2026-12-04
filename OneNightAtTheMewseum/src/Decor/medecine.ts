@@ -72,6 +72,37 @@ export function createMedecineDecor(scene: Scene): void {
   })
 
   // ── Virus holographique en suspension au centre de la salle ──
+  // Socle projecteur : sans lui l'hologramme flotte sans rien en dessous et
+  // ressemble a un objet oublie en l'air plutot qu'a une projection.
+  const projector = MeshBuilder.CreateCylinder(
+    'medecine_projector',
+    { diameterTop: 1.5, diameterBottom: 2, height: 0.42, tessellation: 40 },
+    scene,
+  )
+  projector.position = new Vector3(10, FLOOR_TOP_Y + 0.21, 71.5)
+  projector.material = flatMat(scene, 'medecine_projector_mat', '#1b2128')
+  projector.checkCollisions = true
+
+  const lens = MeshBuilder.CreateCylinder(
+    'medecine_projector_lens',
+    { diameter: 1.15, height: 0.06, tessellation: 40 },
+    scene,
+  )
+  lens.position = new Vector3(10, FLOOR_TOP_Y + 0.44, 71.5)
+  lens.material = flatMat(scene, 'medecine_projector_lens_mat', '#5ff0cf', { emissive: 0.9 })
+
+  const beam = MeshBuilder.CreateCylinder(
+    'medecine_projector_beam',
+    { diameterTop: 1.8, diameterBottom: 1.05, height: 0.62, tessellation: 32 },
+    scene,
+  )
+  beam.position = new Vector3(10, FLOOR_TOP_Y + 0.78, 71.5)
+  beam.material = flatMat(scene, 'medecine_projector_beam_mat', '#5ff0cf', {
+    emissive: 0.5,
+    alpha: 0.1,
+  })
+  beam.isPickable = false
+
   const virusRoot = new TransformNode('medecine_virus', scene)
   virusRoot.position = new Vector3(10, 2.7, 71.5)
 
