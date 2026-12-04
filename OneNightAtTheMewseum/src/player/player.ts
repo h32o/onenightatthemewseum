@@ -11,7 +11,8 @@ const clamp = (value: number): number => Math.max(-1, Math.min(1, value));
 export interface Player {
   camera: UniversalCamera;
   body: Mesh;
-  teleport(position: Vector3): void;
+  /** Téléporte le corps + la vue ; `yaw` (optionnel) réoriente le regard. */
+  teleport(position: Vector3, yaw?: number): void;
 }
 
 export function createPlayer(
@@ -61,11 +62,14 @@ export function createPlayer(
   return {
     camera,
     body,
-    teleport(position: Vector3): void {
+    teleport(position: Vector3, yaw?: number): void {
       body.position.copyFrom(position);
       physics.resetVelocity();
       camera.position.copyFrom(body.position);
       camera.position.y += eyeHeight;
+      if (yaw !== undefined) {
+        camera.rotation.y = yaw;
+      }
     },
   };
 }

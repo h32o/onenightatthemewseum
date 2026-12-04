@@ -1,6 +1,8 @@
 import { MeshBuilder, Scene, TransformNode, Vector3 } from '@babylonjs/core'
 import { FLOOR_TOP_Y, flatMat } from './common'
 import { createVellumbra } from './vellumbra'
+import { createChainsawFish } from './chainsawFish'
+import { createBombFish } from './bombFish'
 
 /**
  * Décor de Découvertes aquatiques : grand aquarium central vitré avec
@@ -104,4 +106,10 @@ export function createAquariumDecor(scene: Scene): void {
 
   // Le grand poisson abyssal « Vellumbra abyssicola » rejoint le bassin
   createVellumbra(scene, new Vector3(TANK_X, FLOOR_TOP_Y + 2.0, TANK_Z), SWIM_MIN + 6.4, SWIM_MAX - 6.2)
+
+  // Le poisson-tronçonneuse nage dans le couloir nord du bassin
+  createChainsawFish(scene, new Vector3(TANK_X, FLOOR_TOP_Y + 2.1, TANK_Z + 1.4), SWIM_MIN + 2, SWIM_MAX - 2)
+
+  // Le poisson-bombe violet patrouille le couloir sud du bassin
+  createBombFish(scene, new Vector3(TANK_X, FLOOR_TOP_Y + 1.9, TANK_Z - 1.6), SWIM_MIN + 4, SWIM_MAX - 4)
 }

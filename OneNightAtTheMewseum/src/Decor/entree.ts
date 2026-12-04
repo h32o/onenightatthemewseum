@@ -10,9 +10,10 @@ import {
 import { FLOOR_TOP_Y, flatMat } from './common'
 
 /**
- * Décor « parfait » de l'Entrée : portes d'entrée fermées avec enseigne,
- * plan du musée affiché au mur, tapis, banque d'accueil, bancs d'attente,
- * poteaux de guidage, plantes et plinthes sur tous les murs.
+ * Décor « parfait » de l'Entrée : enseigne au-dessus des portes fermées,
+ * plan du musée affiché, tapis, banque d'accueil, bancs d'attente,
+ * poteaux de guidage, plantes et plinthes. (Le métro est dans sa propre
+ * salle : Decor/metroRoom.ts, accessible via le TP du mur ouest.)
  */
 export function createEntreeDecor(scene: Scene): void {
   const wood = flatMat(scene, 'entree_wood', '#6f5233')
@@ -214,13 +215,14 @@ export function createEntreeDecor(scene: Scene): void {
 
   // ── Poteaux de guidage avec cordons rouges devant les portes ──
   const postZs = [16.2, 18.6, 21.9, 24.3]
+  const POST_X = 2.6
   postZs.forEach((z, i) => {
     const post = MeshBuilder.CreateCylinder(
       `entree_post_${i}`,
       { diameter: 0.14, height: 0.95, tessellation: 12 },
       scene,
     )
-    post.position = new Vector3(2.6, FLOOR_TOP_Y + 0.475, z)
+    post.position = new Vector3(POST_X, FLOOR_TOP_Y + 0.475, z)
     post.material = gold
     post.checkCollisions = true
 
@@ -229,23 +231,24 @@ export function createEntreeDecor(scene: Scene): void {
       { diameter: 0.32, height: 0.06, tessellation: 16 },
       scene,
     )
-    base.position = new Vector3(2.6, FLOOR_TOP_Y + 0.03, z)
+    base.position = new Vector3(POST_X, FLOOR_TOP_Y + 0.03, z)
     base.material = gold
 
     const cap = MeshBuilder.CreateSphere(`entree_post_cap_${i}`, { diameter: 0.2, segments: 10 }, scene)
-    cap.position = new Vector3(2.6, FLOOR_TOP_Y + 1.0, z)
+    cap.position = new Vector3(POST_X, FLOOR_TOP_Y + 1.0, z)
     cap.material = gold
   })
-  for (let i = 0; i < postZs.length - 1; i++) {
-    const z1 = postZs[i]
-    const z2 = postZs[i + 1]
+  // Cordons de guidage de part et d'autre du passage central (sans bloquer l'accès au TP)
+  for (const [a, b] of [[0, 1], [2, 3]] as const) {
+    const z1 = postZs[a]
+    const z2 = postZs[b]
     const rope = MeshBuilder.CreateCylinder(
-      `entree_rope_${i}`,
+      `entree_rope_${a}`,
       { diameter: 0.05, height: z2 - z1, tessellation: 8 },
       scene,
     )
     rope.rotation.x = Math.PI / 2
-    rope.position = new Vector3(2.6, FLOOR_TOP_Y + 0.88, (z1 + z2) / 2)
+    rope.position = new Vector3(POST_X, FLOOR_TOP_Y + 0.88, (z1 + z2) / 2)
     rope.material = velvet
   }
 
