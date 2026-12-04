@@ -1,1 +1,1 @@
-export { createPlayer } from "./player";
+export { createPlayer, type Player } from "./player";

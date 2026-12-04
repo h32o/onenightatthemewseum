@@ -8,6 +8,7 @@ const DOWN_PROBE = new Vector3(0, -GROUND_PROBE, 0);
 
 export interface PlayerPhysics {
   update(horizontal: Vector3): void;
+  resetVelocity(): void;
 }
 
 export function createPlayerPhysics(body: AbstractMesh): PlayerPhysics {
@@ -28,6 +29,9 @@ export function createPlayerPhysics(body: AbstractMesh): PlayerPhysics {
       displacement.copyFrom(horizontal);
       displacement.y = verticalVelocity * dt;
       body.moveWithCollisions(displacement);
+    },
+    resetVelocity(): void {
+      verticalVelocity = 0;
     },
   };
 }
