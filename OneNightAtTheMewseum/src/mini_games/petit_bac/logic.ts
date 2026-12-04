@@ -1,5 +1,5 @@
 import { POINTS_VALID } from "./config";
-import type { Answers, Validations} from "./types";
+import type { Validations } from "./types";
 
 const LETTERS = "ABCDEFGHIJLMNOPQRSTUV";
 

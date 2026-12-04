@@ -1,5 +1,5 @@
 import { PhoneApp } from './phoneGui/PhoneApp';
-import { apps } from './minijeux/registry';
+import { apps } from '../mini_games/registry';
 
 export { phoneInfo } from './phoneGui/phoneInfo';
 

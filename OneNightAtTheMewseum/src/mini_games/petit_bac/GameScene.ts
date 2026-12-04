@@ -2,6 +2,7 @@ import { Container, Text } from "pixi.js";
 import { CATEGORIES, ROUND_DURATION, GAME_WIDTH } from "./config";
 import { pickLetter } from "./logic";
 import type { Answers } from "./types";
+import { petitBacHost } from "./host";
 
 export class GameScene extends Container {
   private letter = pickLetter();
@@ -28,7 +29,7 @@ export class GameScene extends Container {
     this.addChild(this.timerText);
 
     this.form.style.cssText =
-      "position:fixed; top:220px; left:50%; transform:translateX(-50%); width:90%; max-width:400px;";
+  ` position:${petitBacHost.position}; top:${petitBacHost.formTop}; left:50%; transform:translateX(-50%); width:90%; max-width:400px; pointer-events:auto;`;
     for (const category of CATEGORIES) {
       const input = document.createElement("input");
       input.placeholder = category;
@@ -44,8 +45,7 @@ export class GameScene extends Container {
     button.onclick = () => this.finish();
     this.form.appendChild(button);
 
-    document.body.appendChild(this.form);
-
+    petitBacHost.overlay.appendChild(this.form);
     this.interval = window.setInterval(() => {
       this.remaining--;
       this.timerText.text = `${this.remaining}s`;
