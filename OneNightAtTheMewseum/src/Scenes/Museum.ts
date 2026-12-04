@@ -22,6 +22,9 @@ import { createProductHotspots } from './productHotspots'
 import { createSkybox } from './helpers/skybox'
 import { createWelcome } from '../ui/welcome'
 import { createMewsy } from '../ui/mewsy'
+import { createVisitorBadge } from '../ui/visitorBadge'
+import { createTutorial } from '../ui/tutorial'
+import { getPresence } from '../net/presence'
 
 registerBuiltInLoaders()
 
@@ -263,6 +266,9 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
     const player = createPlayer(scene, canvas, spawnPos)
     createWelcome(scene, player.camera)
     const mewsy = createMewsy()
+    createVisitorBadge()
+    createTutorial()
+    const presence = getPresence()
     createPhoneRig(scene, player.camera)
     // Séquence de départ : monter dans le wagon de l'Entrée = quitter le musée (trajet 35 min)
     setupTrainRide(scene, player)
@@ -272,7 +278,9 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
 
     scene.onBeforeRenderObservable.add(() => {
       const p = player.body.position
-      mewsy?.setRoom(roomAt(p))
+      const room = roomAt(p)
+      mewsy?.setRoom(room)
+      presence.setRoom(room)
 
       // Filet de sécurité : ramène à l'Entrée en cas de chute hors des sols
       if (p.y < -5) {

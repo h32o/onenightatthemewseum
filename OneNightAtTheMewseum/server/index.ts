@@ -5,6 +5,16 @@ type Client = Bun.ServerWebSocket<{ game: string | null; peer: Client | null }>
 
 const waiting = new Map<string, Client[]>()
 
+interface Visitor {
+  id: string
+  name: string
+  room: string | null
+}
+
+const visitors = new Map<Client, Visitor>()
+const MAX_VISITORS = 64
+let nextVisitor = 1
+
 Bun.serve({
   port: PORT,
   fetch(req, server) {
@@ -23,7 +33,7 @@ Bun.serve({
   },
   websocket: {
     message(ws, raw) {
-      let message: { t?: string; game?: string; data?: unknown }
+      let message: { t?: string; game?: string; data?: unknown; name?: unknown; room?: unknown }
       try {
         message = JSON.parse(String(raw))
       } catch {
@@ -31,15 +41,60 @@ Bun.serve({
       }
 
       if (message.t === 'join') queue(ws, String(message.game ?? 'default'))
+      else if (message.t === 'presence') announce(ws, message.name)
+      else if (message.t === 'room') moveTo(ws, message.room)
       else if (message.t === 'peer' && ws.data.peer) {
         ws.data.peer.send(JSON.stringify({ t: 'peer', data: message.data }))
       }
     },
     close(ws) {
+      if (visitors.delete(ws)) broadcastVisitors()
       drop(ws)
     },
   },
 })
+
+const cleanText = (value: unknown, fallback: string): string => {
+  const text = String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 24)
+  return text || fallback
+}
+
+function announce(ws: Client, name: unknown): void {
+  const known = visitors.get(ws)
+
+  if (known) {
+    known.name = cleanText(name, known.name)
+  } else {
+    if (visitors.size >= MAX_VISITORS) return
+    visitors.set(ws, { id: `v${nextVisitor}`, name: cleanText(name, 'Visiteur'), room: null })
+    nextVisitor += 1
+  }
+
+  broadcastVisitors()
+}
+
+function moveTo(ws: Client, room: unknown): void {
+  const visitor = visitors.get(ws)
+  if (!visitor) return
+
+  const next = room ? cleanText(room, '') : ''
+  if (visitor.room === (next || null)) return
+
+  visitor.room = next || null
+  broadcastVisitors()
+}
+
+function broadcastVisitors(): void {
+  const list = [...visitors.values()].map((visitor) => ({
+    id: visitor.id,
+    name: visitor.name,
+    room: visitor.room,
+  }))
+
+  for (const [ws, visitor] of visitors) {
+    ws.send(JSON.stringify({ t: 'visitors', you: visitor.id, visitors: list }))
+  }
+}
 
 function queue(ws: Client, game: string): void {
   if (ws.data.peer) return
