@@ -52,7 +52,8 @@ export function createKubikTent(scene: Scene, base: Vector3, rotationY = 0): voi
   // noyau technique central
   box('kubik_core', 0.95, 0.24, 0.95, 0, 0.12, 0, dark, true)
   const coreRing = MeshBuilder.CreateTorus('kubik_core_ring', { diameter: 0.98, thickness: 0.026, tessellation: 40 }, scene)
-  coreRing.rotation.x = Math.PI / 2
+  // CreateTorus est deja a plat dans le plan XZ : le redresser enfoncait
+  // l'anneau de 0,11 m sous le sol.
   coreRing.position.y = 0.235
   coreRing.material = glow
   coreRing.parent = root

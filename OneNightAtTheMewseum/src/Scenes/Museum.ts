@@ -18,6 +18,7 @@ import { getMetroPortals } from '../Decor/metroRoom'
 import { applyRoomSurfaces } from '../Decor/surfaces'
 import { ROOMS, ROOM_BY_ID, roomAt, type RoomConfig, type RoomId } from './museumLayout'
 import { createPhoneRig } from '../phone/phoneRig'
+import { createProductHotspots } from './productHotspots'
 import { createSkybox } from './helpers/skybox'
 import { createWelcome } from '../ui/welcome'
 import { createMewsy } from '../ui/mewsy'
@@ -265,6 +266,7 @@ export function createMuseumScene(canvas: HTMLCanvasElement): Scene {
     createPhoneRig(scene, player.camera)
     // Séquence de départ : monter dans le wagon de l'Entrée = quitter le musée (trajet 35 min)
     setupTrainRide(scene, player)
+    createProductHotspots(scene, player)
 
     let lastTeleportAt = 0
 
