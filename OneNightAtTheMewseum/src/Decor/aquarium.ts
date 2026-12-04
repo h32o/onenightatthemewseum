@@ -1,5 +1,6 @@
 import { MeshBuilder, Scene, TransformNode, Vector3 } from '@babylonjs/core'
 import { FLOOR_TOP_Y, flatMat } from './common'
+import { createVellumbra } from './vellumbra'
 
 /**
  * Décor de Découvertes aquatiques : grand aquarium central vitré avec
@@ -100,4 +101,7 @@ export function createAquariumDecor(scene: Scene): void {
       fish.root.rotation.y = (u < 1 ? 0 : Math.PI) + Math.sin(phase * Math.PI * 10) * 0.08
     }
   })
+
+  // Le grand poisson abyssal « Vellumbra abyssicola » rejoint le bassin
+  createVellumbra(scene, new Vector3(TANK_X, FLOOR_TOP_Y + 2.0, TANK_Z), SWIM_MIN + 6.4, SWIM_MAX - 6.2)
 }
