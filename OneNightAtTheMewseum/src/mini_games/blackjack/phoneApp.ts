@@ -61,11 +61,20 @@ class BlackjackScreen implements PhoneScreen {
         for (const message of pending.splice(0)) this.duel.receive(message);
       },
       onCancel: () => this.showMenu(),
+      onPeerLeft: () => this.endMatch(),
     });
 
     this.search = search;
     this.clear();
     this.view.addChild(search.view);
+  }
+
+  private endMatch(): void {
+    this.link?.close();
+    this.link = undefined;
+    this.duel = undefined;
+    this.game = undefined;
+    this.showMenu();
   }
 
   update(dtMs: number): void {
